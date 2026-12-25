@@ -7,7 +7,7 @@
 | POST /api/login | username, password. Сервер устанавливает HttpOnly cookie |
 | POST /api/logout | Завершение текущей сессии |
 | POST /api/students/search | JSON {query}, 1–80 символов. Только сессия ученика. Возвращает students с полями name и isFriend, исключая текущего ученика. |
-| GET /api/me | Dashboard с профилем, расписанием на семь дней, статистикой и результатами |
+| GET /api/me | Dashboard с профилем, расписанием на семь дней, статистикой и результатами. Ответ содержит X-TUMO-Session-Remaining-Ms. Только действие ученика отправляет X-TUMO-Activity со значением 1. |
 | GET /api/parent-links | Метаданные активных ссылок, без токенов |
 | POST /api/parent-links | id, expiresAt и одноразовая выдача path |
 | DELETE /api/parent-links/{id} | Отзыв ссылки |

@@ -123,6 +123,45 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   await call('/api/me',401,'GET',b);
   for(let n=1;n<=6;n++)await call('/api/login',n>5?429:401,'POST','',{username:sample[1],password:'wrong'});
 });
+test('Idle expiry is server-enforced, passive reads never extend it, and activity cannot exceed six hours',async t=>{
+  let clock=Date.UTC(2026,11,22,8);
+  const start=clock, minute=60_000;
+  const server=makeServer({now:()=>clock});
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  t.after(()=>{server.close();server.closeAllConnections();});
+  const base='http://127.0.0.1:'+server.address().port+'/api/';
+  const [,username,password]=sample;
+  const login=async()=>{
+    const r=await fetch(base+'login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+    assert.equal(r.status,200);
+    return r.headers.get('set-cookie').split(';')[0];
+  };
+  const read=async(cookie,active=false,expected=200)=>{
+    const headers={cookie};
+    if(active) headers['X-TUMO-Activity']='1';
+    const r=await fetch(base+'me',{headers});
+    assert.equal(r.status,expected);
+    const body=await r.json();
+    if(expected===200)assert.equal(body.profile.id,sample[0]);
+    return Number(r.headers.get('X-TUMO-Session-Remaining-Ms'));
+  };
+  const idle=await login(), active=await login();
+  assert.equal(await read(idle),15*minute);
+  clock+=14*minute;
+  assert.equal(await read(idle),minute);
+  assert.equal(await read(active,true),15*minute);
+  clock+=minute;
+  await read(idle,true,401);
+  assert.equal((await fetch(base+'parent-links',{headers:{cookie:idle}})).status,401);
+  assert.equal(await read(active),14*minute);
+  for(let elapsed=25;elapsed<=355;elapsed+=10){
+    clock=start+elapsed*minute;
+    assert.equal(await read(active,true),Math.min(15,360-elapsed)*minute);
+  }
+  clock=start+360*minute;
+  await read(active,true,401);
+});
+
 test('Configured HTTPS origin keeps links on the trusted site and cookies Secure', async t=>{
   const publicOrigin='https://school.example';
   assert.throws(()=>makeServer({publicOrigin:'http://school.example'}));

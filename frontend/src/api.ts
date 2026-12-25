@@ -9,6 +9,7 @@ async function request<T>(
   method = "GET",
   body?: unknown,
   signal?: AbortSignal,
+  session?: { activity: boolean; deadline: number },
 ): Promise<T> {
   const response = await fetch("/api/" + path, {
     method,
@@ -20,11 +21,17 @@ async function request<T>(
       : AbortSignal.timeout(12000),
     headers: {
       Accept: "application/json",
+      ...(session?.activity ? { "X-TUMO-Activity": "1" } : {}),
       ...(method !== "GET" ? { "Content-Type": "application/json" } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!response.ok) throw new Failure(response.status);
+  if (session) {
+    const ms = Number(response.headers.get("X-TUMO-Session-Remaining-Ms"));
+    if (!Number.isFinite(ms) || ms <= 0) throw new Failure(401);
+    session.deadline = Date.now() + ms;
+  }
   if (
     response.status === 204 ||
     path === "login" ||
@@ -34,8 +41,21 @@ async function request<T>(
     return undefined as T;
   return response.json();
 }
-export const activeOwner = async () =>
-  (await request<Dashboard>("me")).profile.id;
+async function readSession(activity = false) {
+  const timing = { activity, deadline: 0 };
+  const dashboard = await request<Dashboard>(
+    "me",
+    "GET",
+    undefined,
+    undefined,
+    timing,
+  );
+  return { dashboard, deadline: timing.deadline };
+}
+export async function verifySession(activity = false) {
+  const { dashboard, deadline } = await readSession(activity);
+  return { owner: dashboard.profile.id, deadline };
+}
 const live = {
   login: (username: string, password: string) =>
     request<void>("login", "POST", { username, password }),
@@ -50,11 +70,11 @@ const live = {
   },
   logout: () => request<void>("logout", "POST"),
   me: async (): Promise<Student> => {
-    const [dashboard, access] = await Promise.all([
-      request<Dashboard>("me"),
+    const [{ dashboard, deadline }, access] = await Promise.all([
+      readSession(),
       request<{ links: ParentLink[] }>("parent-links"),
     ]);
-    return adapt(dashboard, access.links);
+    return { ...adapt(dashboard, access.links), sessionDeadline: deadline };
   },
   create: async (): Promise<ParentLink> => {
     const { id, expiresAt, path } = await request<

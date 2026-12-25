@@ -1455,3 +1455,24 @@ html[data-verifying] body::before {
   min-height: 100dvh;
   color: var(--soft);
 }
+dialog.idleNotice {
+  width: min(420px, calc(100% - 32px));
+}
+.idleNotice p {
+  margin: 14px 0;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.idleNotice [role="timer"] {
+  display: inline;
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+  white-space: nowrap;
+}
+dialog.idleNotice::backdrop {
+  backdrop-filter: blur(7px);
+  background: rgb(22 20 37 / 50%);
+}
+.idleNotice .dialogBody {
+  padding: 24px;
+}

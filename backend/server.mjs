@@ -10,7 +10,7 @@ const derive=promisify(scrypt);
 const root=fileURLToPath(new URL('../',import.meta.url));
 const bytes=()=>randomBytes(32).toString('hex');
 const digest=s=>createHash('sha256').update(s).digest('hex');
-const sessionTTL=6*3600, linkTTL=24*3600;
+const sessionTTL=6*3600, idleMs=15*60*1000, linkTTL=24*3600;
 const accounts=new Map();
 function loadAccounts(){
   // Supplied CSV contains three unquoted fields. Reject unexpected formats.
@@ -135,7 +135,8 @@ export function makeServer({now=Date.now, publicOrigin=''}={}){
         attempts[0].n--;
         sessions.delete(key);
         const sid=bytes();
-        sessions.set(digest(sid),{id:account.id,until:now()+sessionTTL*1000});
+        const start=now();
+        sessions.set(digest(sid),{id:account.id,until:start+idleMs,absolute:start+sessionTTL*1000});
         setCookie(sid,sessionTTL);
         return json(200,{ok:true});
       }
@@ -157,7 +158,16 @@ export function makeServer({now=Date.now, publicOrigin=''}={}){
           Object.keys(body).length!==1) throw httpError(400,'invalid_input');
         return json(200,{students:searchStudents(owner,body.query)});
       }
-      if(path==='/api/me'&&method==='GET') return json(200,dashboard(owner));
+      if(path==='/api/me'&&method==='GET'){
+        // Only a deliberate foreground action extends idle time. Polling is read-only.
+        const time=now();
+        if(time>=session.until) throw httpError(401,'sign_in_required');
+        if(req.headers['x-tumo-activity']==='1'){
+          session.until=Math.min(time+idleMs,session.absolute);
+        }
+        res.setHeader('X-TUMO-Session-Remaining-Ms',String(session.until-time));
+        return json(200,dashboard(owner));
+      }
       const mine=[...links.values()].filter(l=>l.owner===owner);
       const metadata=l=>({id:l.id,expiresAt:new Date(l.until).toISOString()});
       if(path==='/api/parent-links'){

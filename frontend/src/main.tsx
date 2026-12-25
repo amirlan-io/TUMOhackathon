@@ -1,5 +1,6 @@
 import {
   Component,
+  useRef,
   useState,
   useEffect,
   type ReactNode,
@@ -116,6 +117,56 @@ function Login({ done }: { done: () => void }) {
     </div>
   );
 }
+function IdleNotice({
+  seconds,
+  limitReached,
+  resume,
+  logout,
+  error,
+}: {
+  seconds: number;
+  limitReached: boolean;
+  resume: () => void;
+  logout: () => void;
+  error: string;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="idleNotice"
+      aria-labelledby="idle-title"
+      aria-describedby="idle-description"
+      onCancel={(event) => event.preventDefault()}
+    >
+      <div className="dialogBody">
+        <h2 id="idle-title">
+          {limitReached ? "Сеанс подходит к концу" : "Вы ещё здесь?"}
+        </h2>
+        <p id="idle-description">
+          Автоматический выход через <b role="timer">{seconds} с</b>.
+        </p>
+        <p>
+          {limitReached
+            ? "После 6 часов работы нужно войти заново."
+            : "Если вы закончили работу на общем компьютере, выйдите из аккаунта."}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {!limitReached && <Button onClick={resume}>Продолжить</Button>}
+          <Button variant="outline" onClick={logout}>
+            Выйти
+          </Button>
+        </div>
+        {error && <p role="alert">{error}</p>}
+      </div>
+    </dialog>
+  );
+}
 function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
   const [data, set] = useState<Student>(),
     [failed, fail] = useState(""),
@@ -126,7 +177,7 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
     [query, setRoom] = useState(""),
     [exitError, setError] = useState("");
   const reduced = useReducedMotion();
-  useSessionGuard(data?.ownerId, goLogin);
+  const idle = useSessionGuard(data?.ownerId, data?.sessionDeadline, goLogin);
   useEffect(() => {
     let active = true;
     api
@@ -355,6 +406,7 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
           )}
         </Dialog>
       )}
+      {idle && <IdleNotice {...idle} logout={logout} error={exitError} />}
     </Campus>
   );
 }

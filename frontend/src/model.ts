@@ -62,6 +62,7 @@ export type ParentLink = { id: string; expiresAt: string; url?: string };
 export type { ParentSummary as Parent } from "./contract";
 export type Student = {
   ownerId: string;
+  sessionDeadline?: number;
   portfolio: { skill: string; title: string }[];
   introductory: (Activity & { skill: string })[];
   today: string;
