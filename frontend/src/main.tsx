@@ -55,6 +55,7 @@ import {
   Timetable,
 } from "./Campus";
 import "./campus.css";
+import { Install } from "./Install";
 function Login({ done }: { done: () => void }) {
   const [busy, setBusy] = useState(false),
     [error, fail] = useState("");
@@ -167,7 +168,13 @@ function IdleNotice({
     </dialog>
   );
 }
-function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
+function Dashboard({
+  route,
+  goLogin,
+}: {
+  route: string;
+  goLogin: (initial?: boolean) => void;
+}) {
   const [data, set] = useState<Student>(),
     [failed, fail] = useState(""),
     [attempt, retry] = useState(0),
@@ -187,7 +194,7 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
       })
       .catch((e) => {
         if (active) {
-          if (e instanceof Failure && e.status === 401) goLogin();
+          if (e instanceof Failure && e.status === 401) goLogin(true);
           else fail(message(e));
         }
       });
@@ -265,16 +272,19 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
         ))}
       </dl>
       <Risk data={data} />
-      <Button asChild variant="outline">
-        <a href="#share" onClick={() => open("")}>
-          <Share2 />
-          Родителям
-        </a>
-      </Button>
-      <Button variant="ghost" onClick={logout}>
-        <LogOut />
-        Выйти
-      </Button>
+      <div className="profileActions">
+        <Button asChild variant="outline">
+          <a href="#share" onClick={() => open("")}>
+            <Share2 />
+            Родителям
+          </a>
+        </Button>
+        {!demo && <Install />}
+        <Button variant="ghost" onClick={logout}>
+          <LogOut />
+          Выйти
+        </Button>
+      </div>
       {exitError && <p role="alert">{exitError}</p>}
     </>
   );
@@ -436,9 +446,11 @@ function App() {
   return (
     <Dashboard
       route={route}
-      goLogin={() => {
-        history.replaceState(null, "", location.pathname);
-        change("");
+      goLogin={(initial) => {
+        if (!initial || !Object.hasOwn(pageNames, route)) {
+          history.replaceState(null, "", location.pathname);
+          change("");
+        }
         show(true);
       }}
     />

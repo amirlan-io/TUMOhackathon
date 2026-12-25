@@ -1,6 +1,11 @@
 import { trackColor } from "./trackColors";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  House,
+  CalendarDays,
+  ListChecks,
+  ChartNoAxesCombined,
+  MapPin,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -12,6 +17,7 @@ import {
 } from "lucide-react";
 import { Brand } from "./programs";
 import {
+  date,
   Directions,
   Empty,
   Tasks,
@@ -24,6 +30,15 @@ import {
 import type { Student, Lesson } from "./model";
 import icons from "./assets/menu-icons.png";
 import desert from "./assets/labs.png";
+
+import { Calendar } from "./Calendar";
+const quickLinks = [
+  ["home", "Главная", House],
+  ["schedule", "Расписание", CalendarDays],
+  ["exercises", "Задания", ListChecks],
+  ["learning", "Прогресс", ChartNoAxesCombined],
+  ["map", "Карта", Map],
+] as const;
 
 const pages = [
   ["home", "траектория"],
@@ -134,9 +149,10 @@ export function Campus({
               title={label}
             >
               <Icon />
+              {mobile && <span>{label}</span>}
             </a>
           ))}
-          {profileButton}
+          {!mobile && profileButton}
         </div>
       </div>
     );
@@ -165,6 +181,23 @@ export function Campus({
         {sidebar(true)}
       </dialog>
       <div className="canvas">{children}</div>
+      <div className="quickNav" role="navigation" aria-label="Быстрый доступ">
+        {quickLinks.map(([key, label, Icon]) => (
+          <a
+            key={key}
+            href={"#" + key}
+            aria-current={page === key ? "page" : undefined}
+            onClick={() => {
+              if (page === key) window.scrollTo(0, 0);
+            }}
+          >
+            <span>
+              <Icon aria-hidden="true" />
+            </span>
+            {label}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -241,19 +274,55 @@ export function Timetable({ data, map }: { data: Student; map: OpenMap }) {
   }
   return (
     <div className="timetable">
-      {block(
-        "Самообучение",
-        self,
-        !study.length && self.length ? "Вне воркшопа" : undefined,
-      )}
-      {block(
-        "Во время участия в воркшопе",
-        groups.map((l) => ({
-          day: weekday(l),
-          time: l.time,
-          title: l.title,
-          room: l.room,
-        })),
+      <section className="weekPhone">
+        <h2>Ближайшие 7 дней</h2>
+        <div className="slots">
+          {data.week.map((l, i) => (
+            <button
+              key={i}
+              className={l.date === data.today ? "currentDay" : ""}
+              onClick={() => map(l.room)}
+            >
+              <span>
+                {l.date === data.today ? "Сегодня" : weekday(l)}, {date(l.date)}
+              </span>
+              <strong>{l.time.replace(/\s*[-–]\s*/, " – ")}</strong>
+              <b>{l.title}</b>
+              <em>
+                <MapPin size={16} />
+                {roomName(l.room)} · {l.floor} этаж <ChevronRight size={18} />
+              </em>
+            </button>
+          ))}
+          {!data.week.length && <Empty>На этой неделе занятий нет.</Empty>}
+        </div>
+      </section>
+      <div className="regularSlots">
+        {block(
+          "Самообучение",
+          self,
+          !study.length && self.length ? "Вне воркшопа" : undefined,
+        )}
+        {block(
+          "Во время участия в воркшопе",
+          groups.map((l) => ({
+            day: weekday(l),
+            time: l.time,
+            title: l.title,
+            room: l.room,
+          })),
+        )}
+      </div>
+      <Calendar lessons={data.week} />
+      {!study.length && self.length > 0 && (
+        <details className="usualPair">
+          <summary>Самообучение вне воркшопа</summary>
+          {self.map((l) => (
+            <p key={l.day}>
+              {l.day} · {l.time}
+            </p>
+          ))}
+        </details>
       )}
     </div>
   );

@@ -461,3 +461,282 @@ main[data-page="schedule"] .title {
   margin-left: 10px;
   white-space: nowrap;
 }
+
+.quickNav,
+.weekPhone,
+.usualPair {
+  display: none;
+}
+.calendarExport {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+.calendarExport small {
+  color: var(--soft);
+}
+.installGuide {
+  display: grid;
+  gap: 16px;
+  line-height: 1.55;
+}
+.installGuide b {
+  display: block;
+}
+@media (max-width: 1100px) {
+  html {
+    scroll-padding-top: calc(70px + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .phoneTop {
+    padding-top: env(safe-area-inset-top);
+    height: calc(58px + env(safe-area-inset-top));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .quickNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr 1.24fr 1fr 1.1fr 1fr;
+    padding: 6px max(4px, env(safe-area-inset-right))
+      calc(5px + env(safe-area-inset-bottom))
+      max(4px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: white;
+    box-shadow: 0 -4px 20px #24112806;
+  }
+  .quickNav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 53px;
+    font-size: clamp(10px, 2.95vw, 13px);
+    font-weight: 650;
+    color: #535363;
+  }
+  .quickNav a span {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 30px;
+    border-radius: 20px;
+  }
+  .quickNav a[aria-current] {
+    color: var(--deep);
+    font-weight: 800;
+  }
+  .quickNav a:is([aria-current], :active) span {
+    background: var(--tint);
+  }
+  .quickNav svg.lucide {
+    height: 21px;
+    width: 21px;
+  }
+  .phoneRail .rail {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .phoneRail .routeList a {
+    min-height: clamp(47px, 7dvh, 62px);
+    font-size: 16px;
+  }
+  .phoneRail .railTools {
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 12px 0 0;
+  }
+  .phoneRail .railTools a {
+    width: auto;
+    height: 68px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--deep);
+    align-content: center;
+    gap: 5px;
+  }
+  .phoneRail .railTools a[aria-current] {
+    background: var(--tint);
+  }
+  .canvas main[data-page],
+  .canvas main[data-page="labs"] {
+    padding-bottom: calc(94px + env(safe-area-inset-bottom));
+  }
+  .canvas {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .canvas input,
+  .login input {
+    font-size: 16px;
+  }
+  .filters button,
+  .textLink,
+  .rooms button {
+    min-height: 44px;
+  }
+  .dialogBody > .row:first-child {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2;
+    padding-block: 8px;
+  }
+  .dialogBody {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 640px) {
+  .canvas main[data-page] {
+    padding-top: 18px;
+  }
+  .canvas main[data-page="schedule"] .title,
+  .canvas .title {
+    margin-bottom: 16px;
+  }
+  .regularSlots {
+    display: none;
+  }
+  .weekPhone,
+  .usualPair {
+    display: block;
+  }
+  .weekPhone h2 {
+    color: var(--soft);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .weekPhone .slots button {
+    background: var(--wash);
+    border-radius: 17px;
+    border: 1px solid var(--line);
+    gap: 5px;
+    align-items: stretch;
+    min-height: 0;
+    padding: 16px;
+  }
+  .weekPhone .slots .currentDay {
+    background: var(--tint);
+    border-color: #eed4ef;
+  }
+  .weekPhone .slots button:active {
+    border-color: var(--brand);
+  }
+  .weekPhone .slots span {
+    font-size: 14px;
+    color: var(--soft);
+    font-weight: 650;
+    margin: 0;
+  }
+  .weekPhone .slots .currentDay span {
+    color: var(--deep);
+  }
+  .weekPhone .slots strong {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .weekPhone .slots b {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .weekPhone em {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--deep);
+    font-size: 14px;
+    font-weight: 750;
+    font-style: normal;
+    margin-top: 8px;
+  }
+  .weekPhone em svg:last-child {
+    margin-left: auto;
+  }
+  .calendarExport {
+    align-items: center;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .calendarExport button {
+    width: 100%;
+  }
+  .usualPair {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    font-size: 14px;
+  }
+  .usualPair summary {
+    padding-block: 16px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .usualPair p {
+    margin-bottom: 6px;
+  }
+  .canvas .map.card {
+    padding: 14px;
+  }
+  .canvas .mapGrid {
+    gap: 12px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .phoneTop {
+    position: static;
+  }
+  .quickNav a {
+    flex-direction: row;
+    min-height: 40px;
+  }
+  .quickNav a span {
+    width: 32px;
+  }
+}
+
+.profileActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .profileActions {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .profileActions > :is(button, a) {
+    width: 100%;
+    justify-content: center;
+  }
+  .usualPair summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 20px;
+    color: var(--deep);
+  }
+  .usualPair[open] summary::after {
+    content: "−";
+  }
+  :is(.activityPage, .dialogBody) details summary svg.lucide {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--soft);
+  }
+  :is(.activityPage, .dialogBody) details[open] summary svg.lucide {
+    transform: rotate(180deg);
+  }
+}
