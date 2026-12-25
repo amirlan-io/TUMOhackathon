@@ -7,7 +7,6 @@ import {
   Flag,
   History,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 import type { Activity, Student, Workshop } from "./model";
 import {
@@ -28,7 +27,20 @@ import {
 } from "./guidance";
 import { Calendar } from "./Calendar";
 import { Button } from "./components/ui/button";
+import assistantRobot from "./assets/assistant-robot.png";
 import "./journey.css";
+
+function AssistantAvatar() {
+  return (
+    <img
+      className="assistantAvatar"
+      src={assistantRobot}
+      alt=""
+      width={28}
+      height={28}
+    />
+  );
+}
 
 const stages = [
   ["past", "Раньше", History],
@@ -183,7 +195,7 @@ export function Journey({ data, map, review, select }: Props) {
       <div className="advicePlan">
         <section className="suggested" data-action={advice.action}>
           <div className="suggestedTitle">
-            <Sparkles />
+            <AssistantAvatar />
             Мой помощник
           </div>
           <h3>{advice.text}</h3>
@@ -362,7 +374,7 @@ export function Journey({ data, map, review, select }: Props) {
             ))}
         </div>
         <button className="pathSwitch" onClick={() => show("assistant")}>
-          <Sparkles />
+          <AssistantAvatar />
           Что дальше?
           <ArrowRight />
         </button>
@@ -403,9 +415,7 @@ export function Journey({ data, map, review, select }: Props) {
         onClick={() => show("assistant")}
         aria-haspopup="dialog"
       >
-        <span className="spark">
-          <Sparkles />
-        </span>
+        <AssistantAvatar />
         <span className="guideCopy">
           <b>Мой помощник</b>
           <span>{advice.text}</span>

@@ -17,6 +17,7 @@
   height: 100dvh;
 }
 .rail {
+  --menu-text: #536bc0;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -62,6 +63,14 @@
 .railTop button svg.lucide {
   stroke-width: 3;
 }
+.routeList a,
+.railTools a span,
+.railTools .avatar {
+  color: var(--menu-text);
+}
+.railTools .avatar {
+  background: #fbf3fb;
+}
 .routeList a {
   display: flex;
   align-items: center;
@@ -76,10 +85,13 @@
 .routeList a[aria-current] {
   font-weight: 800;
   background: var(--hover);
-  color: #212125;
 }
-.routeList a:hover {
-  background: var(--hover);
+.routeList a:hover:not([aria-current]),
+.phoneRail .routeList a[aria-current],
+.phoneRail .railTools a:hover,
+.phoneRail .railTools a[aria-current] {
+  background: #f4f4f7;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .routeIcon {
   width: 30px;
@@ -564,9 +576,6 @@ main[data-page="schedule"] .title {
     color: var(--deep);
     align-content: center;
     gap: 5px;
-  }
-  .phoneRail .railTools a[aria-current] {
-    background: var(--tint);
   }
   .canvas main[data-page],
   .canvas main[data-page="labs"] {
