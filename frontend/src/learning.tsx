@@ -1,6 +1,6 @@
 import { trackColor } from "./trackColors";
 import { programs, ProgramIcon } from "./programData";
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useLayoutEffect, useRef, type ReactNode } from "react";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -48,7 +48,8 @@ export function Dialog({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Close while the dialog is still mounted so the browser can restore focus.
+  useLayoutEffect(() => {
     const el = ref.current!;
     el.showModal();
     return () => el.close();
@@ -171,9 +172,11 @@ export function Directions({
 export function Tasks({
   direction,
   level,
+  priority,
 }: {
   direction: Direction;
   level?: number;
+  priority?: Activity;
 }) {
   const [filter, set] = useState(level ? "Level " + level : "Все");
   const visible = direction.activities.filter(
@@ -197,19 +200,26 @@ export function Tasks({
         ))}
       </div>
       {!visible.length && <Empty>В этом разделе заданий нет.</Empty>}
-      <TaskList items={visible} />
+      <TaskList items={visible} priority={priority} />
     </>
   );
 }
 export function TaskList({
   items,
+  priority,
 }: {
   items: (Activity & { skill?: string })[];
+  priority?: Activity & { skill?: string };
 }) {
+  // Keep the list from the server intact when opening a task from the assistant.
+  const visible =
+    priority && items.includes(priority)
+      ? [priority, ...items.filter((item) => item !== priority)]
+      : items;
   return (
     <>
-      {items.map((a, i) => (
-        <details key={a.title + i}>
+      {visible.map((a, i) => (
+        <details key={a.title + i} open={a === priority || undefined}>
           <summary>
             <div className="grow">
               <small>
@@ -253,7 +263,7 @@ export function TaskList({
     </>
   );
 }
-const status = {
+export const workshopStatus = {
   Complete: "Завершён",
   Incomplete: "Не завершён",
   Withdrawn: "Запись отменена",
@@ -280,7 +290,7 @@ export function Workshops({
             <Tile skill={w.skill} />
             {w.title}
           </h3>
-          <span className={"pill " + w.status}>{status[w.status]}</span>
+          <span className={"pill " + w.status}>{workshopStatus[w.status]}</span>
         </div>
         <p>
           <CalendarDays />

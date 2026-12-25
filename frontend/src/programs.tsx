@@ -63,16 +63,31 @@ function Material({ program, close }: { program: Program; close: () => void }) {
     </Dialog>
   );
 }
-export function Learning({ children }: { children: ReactNode }) {
-  const [guide, set] = useState(false);
+export function Learning({
+  children,
+  guide,
+}: {
+  children: ReactNode;
+  guide: boolean;
+}) {
   const [active, open] = useState<Program>();
   return (
     <>
       <div className="filters program-switch">
-        <button aria-pressed={!guide} onClick={() => set(false)}>
+        <button
+          aria-pressed={!guide}
+          onClick={() => {
+            location.hash = "learning";
+          }}
+        >
           Воркшопы и направления
         </button>
-        <button aria-pressed={guide} onClick={() => set(true)}>
+        <button
+          aria-pressed={guide}
+          onClick={() => {
+            location.hash = "materials";
+          }}
+        >
           Материалы центра
         </button>
       </div>

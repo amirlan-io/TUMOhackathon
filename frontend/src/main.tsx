@@ -22,7 +22,7 @@ import * as m from "motion/react-m";
 import { api, demo, message } from "./api";
 import { announceSessionChange, useSessionGuard } from "./session";
 import { Failure } from "./failure";
-import type { Student } from "./model";
+import type { Activity, Student } from "./model";
 import {
   date,
   Dialog,
@@ -60,6 +60,7 @@ import {
 } from "./Campus";
 import "./campus.css";
 import { Install } from "./Install";
+import { Journey } from "./Journey";
 function Login({ done }: { done: () => void }) {
   const [busy, setBusy] = useState(false),
     [error, fail] = useState("");
@@ -191,6 +192,7 @@ function Dashboard({
     [journalPeriod, choosePeriod] = useState("all"),
     [index, choose] = useState(0),
     [level, filter] = useState<number>(),
+    [highlight, highlightTask] = useState<Activity>(),
     [query, setRoom] = useState(""),
     [exitError, setError] = useState("");
   const reduced = useReducedMotion();
@@ -241,12 +243,18 @@ function Dashboard({
       </main>
     );
   const p = data.profile;
-  const page = Object.hasOwn(pageNames, route) ? route : "home";
+  const page =
+    route === "materials"
+      ? "learning"
+      : Object.hasOwn(pageNames, route)
+        ? route
+        : "home";
   function journal(period: string) {
     choosePeriod(period);
     open("journal");
   }
-  function select(i: number, l?: number) {
+  function select(i: number, l?: number, task?: Activity) {
+    highlightTask(task);
     choose(i);
     filter(l);
     open("tasks");
@@ -346,6 +354,12 @@ function Dashboard({
             <div className="gridMain overview">
               <Hero lesson={data.nextLesson} today={data.today} map={map} />
               <Attendance stats={data.attendance} open={journal} />
+              <Journey
+                data={data}
+                map={map}
+                review={() => journal("freeze")}
+                select={(i, task) => select(i, undefined, task)}
+              />
               {directions}
               <Schedule data={data} map={map} compact />
               <section className="card profileRow">
@@ -375,7 +389,7 @@ function Dashboard({
             </div>
           )}
           {page === "learning" && (
-            <Learning>
+            <Learning guide={route === "materials"}>
               <div className="gridMain">
                 {courses}
                 {directions}
@@ -421,7 +435,11 @@ function Dashboard({
           }
         >
           {modal === "tasks" ? (
-            <Tasks direction={data.directions[index]} level={level} />
+            <Tasks
+              direction={data.directions[index]}
+              level={level}
+              priority={highlight}
+            />
           ) : modal === "journal" ? (
             <Journal data={data} initial={journalPeriod} />
           ) : (
@@ -460,7 +478,10 @@ function App() {
     <Dashboard
       route={route}
       goLogin={(initial) => {
-        if (!initial || !Object.hasOwn(pageNames, route)) {
+        if (
+          !initial ||
+          (route !== "materials" && !Object.hasOwn(pageNames, route))
+        ) {
           history.replaceState(null, "", location.pathname);
           change("");
         }

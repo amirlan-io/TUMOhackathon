@@ -1,0 +1,409 @@
+.pathPreview,
+.guideCard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.canvas .overview .pathPreview {
+  padding: 18px 21px 14px;
+}
+.pathPreview h2 {
+  font-size: 18px;
+}
+.pathSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 10px -8px 0;
+}
+.pathSteps button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  position: relative;
+  padding: 5px 4px;
+  border-radius: 12px;
+}
+.pathSteps button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 27px);
+  width: calc(100% - 54px);
+  border-top: 2px solid #d7b1dc;
+  pointer-events: none;
+}
+.pathSteps button[data-step="now"]::after {
+  border-top-style: dashed;
+  border-color: #d7d7df;
+}
+.pathPoint {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--deep);
+  background: var(--tint);
+  margin-bottom: 4px;
+}
+.pathPoint .tile {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+}
+.pathSteps b {
+  font-size: 14px;
+}
+.pathSteps small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--grey);
+  overflow-wrap: anywhere;
+}
+.pathSteps [aria-current] b {
+  color: var(--deep);
+}
+.pathSteps [aria-current] .pathPoint {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.pathSteps button:hover,
+.pathSteps button:focus-visible {
+  background: #faf6fc;
+}
+.guideCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 18px 22px;
+  color: var(--deep);
+  background: linear-gradient(112deg, #f9edf9, #fff);
+  border-color: #ead5ee;
+  transition: border-color 0.2s ease;
+}
+.guideCard:hover {
+  border-color: var(--brand);
+}
+.guideCard .spark {
+  width: 43px;
+  height: 43px;
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+}
+.spark svg.lucide {
+  width: 23px;
+  height: 23px;
+}
+.guideCopy {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.guideCopy b {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.guideCopy > span {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.stepBody,
+.advicePlan {
+  display: grid;
+  gap: 16px;
+  font-size: 15px;
+}
+.stepBody p,
+.advicePlan p {
+  color: var(--grey);
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 6px 0;
+}
+.stepBody .btn,
+.advicePlan .btn {
+  min-height: 44px;
+  width: 100%;
+}
+.suggested {
+  background: var(--tint);
+  padding: 16px;
+  border-radius: 16px;
+}
+.suggested .btn,
+.stepWorkshop .btn {
+  margin-top: 10px;
+}
+.suggested h3,
+.stepTitle h3 {
+  font-size: 18px;
+  line-height: 1.32;
+}
+.suggestedTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+.suggested .attempt {
+  margin: 12px 0 0;
+  background: white;
+}
+.nextVisit,
+.pathSwitch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  color: var(--deep);
+  font-weight: 750;
+  font-size: 14px;
+  min-height: 44px;
+}
+.nextVisit {
+  padding: 14px;
+  background: var(--wash);
+  text-align: left;
+}
+.nextVisit:hover,
+.pathSwitch:hover {
+  background: var(--tint);
+}
+.nextVisit > span:first-of-type {
+  flex: 1;
+}
+.nextVisit small,
+.nextVisit b {
+  display: block;
+}
+.nextVisit b {
+  font-size: 16px;
+  color: var(--ink);
+  margin: 3px 0;
+}
+.nextVisit small {
+  font-size: 14px;
+}
+.pathSwitch {
+  justify-content: center;
+}
+.advicePlan .calendarExport {
+  margin-top: 0;
+  align-items: center;
+  text-align: center;
+}
+.stepTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stepTitle .tile {
+  width: 42px;
+  height: 42px;
+}
+.stepTitle small {
+  font-size: 13px;
+  line-height: 1.4;
+  display: block;
+}
+.stepWorkshop[data-status="Complete"] small {
+  color: #406919;
+}
+.period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stepTasks,
+.stepTasks + .stepSchedule {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.stepTasks .filters {
+  margin: 10px 0 5px;
+}
+.stepBody .filters button {
+  min-height: 44px;
+}
+.stepBody .pathInfo {
+  padding: 16px;
+  background: var(--wash);
+  border-radius: 14px;
+}
+.stepBody .pathInfo p:last-child {
+  margin-bottom: 0;
+}
+@container (max-width:940px) {
+  .overview .guideCard {
+    grid-row: 2;
+    grid-column: 1;
+    padding: 14px 17px;
+  }
+  .guideCopy b {
+    font-size: 16px;
+  }
+  .guideCopy > span {
+    font-size: 14px;
+  }
+  .guideCopy {
+    gap: 3px;
+  }
+}
+@media (max-width: 640px) {
+  .canvas .gridMain.overview {
+    row-gap: 12px;
+  }
+  .guideCard {
+    border-radius: 16px;
+    gap: 10px;
+  }
+  .overview .guideCard {
+    padding: 12px 14px;
+  }
+  .guideCard .spark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .guideCopy b {
+    font-size: 15px;
+  }
+  .guideCopy > span {
+    font-size: 13px;
+  }
+  .spark svg.lucide {
+    width: 20px;
+    height: 20px;
+  }
+  .canvas .overview .pathPreview {
+    padding: 16px 14px 12px;
+  }
+  .pathSteps small {
+    font-size: 12px;
+  }
+  .pathSteps button {
+    padding-inline: 4px;
+  }
+  dialog:has(.stepBody, .advicePlan) {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    border: 0;
+    max-height: 90dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dialogBody:has(.stepBody, .advicePlan) > .row:first-child {
+    margin-bottom: 8px;
+  }
+  .stepBody,
+  .advicePlan {
+    gap: 12px;
+  }
+  .stepBody .filters button {
+    font-size: 13px;
+  }
+  .stepTitle h3,
+  .suggested h3 {
+    font-size: 17px;
+  }
+  .stepBody small,
+  .advicePlan small {
+    font-size: 13px;
+  }
+}
+
+.guideLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  font-style: normal;
+  margin-top: 5px;
+}
+@container (min-width:941px) {
+  .guideCard > svg {
+    display: none;
+  }
+  .guideCard {
+    grid-template-columns: auto 1fr;
+  }
+}
+@container (max-width:940px) {
+  .guideLink {
+    display: none;
+  }
+}
+.pathPreview .row {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pathPreview .row small {
+  font-size: 12px;
+  color: var(--soft);
+}
+.nextVisit .visitAction {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+}
+.stepScroll {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.stepScroll > * {
+  min-width: 0;
+}
+@media (min-height: 540px) {
+  dialog:has(.stepBody) {
+    height: min(84dvh, 660px);
+  }
+  .dialogBody:has(.stepBody) {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .stepBody {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .stepScroll {
+    overflow-y: auto;
+    scroll-padding-block: 8px;
+    padding: 4px;
+    margin: -4px;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 640px) {
+  .canvas .gridMain.overview .attendance {
+    padding-block: 13px;
+  }
+  .overview .attendance .stats {
+    margin: 7px 0 8px;
+  }
+  .canvas .overview .hero {
+    padding-block: 18px;
+  }
+  .stepScroll {
+    gap: 12px;
+  }
+}
