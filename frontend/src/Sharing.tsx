@@ -13,6 +13,11 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { date, Empty } from "./learning";
+// The record ID is separate from the secret URL token. Position changes after revocation.
+function linkCode(id: string) {
+  return id.slice(-8).toUpperCase();
+}
+
 export function Share({
   links,
   update,
@@ -25,6 +30,10 @@ export function Share({
   const [busy, setBusy] = useState(false),
     [note, setNote] = useState(""),
     [confirm, setConfirm] = useState("");
+  const ordered = [...links].sort(
+    (a, b) =>
+      b.expiresAt.localeCompare(a.expiresAt) || a.id.localeCompare(b.id),
+  );
   async function change(id?: string) {
     setBusy(true);
     setNote("");
@@ -36,12 +45,16 @@ export function Share({
       } else {
         const link = await api.create();
         update([link, ...links]);
-        setNote("Ссылка создана");
+        setNote("Ссылка " + linkCode(link.id) + " создана");
       }
       setConfirm("");
     } catch (e) {
       if (e instanceof Failure && e.status === 401) expired();
-      else setNote(message(e));
+      else if (id && e instanceof Failure && e.status === 404) {
+        update(links.filter((l) => l.id !== id));
+        setConfirm("");
+        setNote("Эта ссылка уже недействительна.");
+      } else setNote(message(e));
     } finally {
       setBusy(false);
     }
@@ -74,7 +87,7 @@ export function Share({
       </Button>
       <p role="status">{note}</p>
       {!links.length && <Empty>Активных ссылок нет.</Empty>}
-      {links.map((l, i) => {
+      {ordered.map((l) => {
         const url = l.url ? new URL(l.url, location.origin) : null;
         const safe =
           url &&
@@ -86,7 +99,7 @@ export function Share({
             : "";
         return (
           <article key={l.id}>
-            <h3>Ссылка {i + 1}</h3>
+            <h3>Ссылка · {linkCode(l.id)}</h3>
             <small>
               До{" "}
               {new Date(l.expiresAt).toLocaleString("ru-RU", {
@@ -94,6 +107,9 @@ export function Share({
               })}{" "}
               · Астана
             </small>
+            {confirm === l.id && (
+              <p role="status">Отозвать доступ по ссылке {linkCode(l.id)}?</p>
+            )}
             <div className="flex flex-wrap gap-2 mt-3">
               {safe ? (
                 <>

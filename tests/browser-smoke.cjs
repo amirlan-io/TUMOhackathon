@@ -36,6 +36,41 @@ async function smoke(){
     await signIn(regular);
     await other.goto(base);
     await other.locator('.hero').waitFor();
+    // Keep each label bound to the same record across reloads and deletion.
+    await page.goto(base+'/#share');
+    const create = async () => {
+      const response=page.waitForResponse(r=>r.url()===base+'/api/parent-links' && r.request().method()==='POST');
+      await page.getByText('Создать ссылку',{exact:true}).click();
+      const {path}=await (await response).json();
+      const card=page.locator('.share article').filter({has:page.locator('a[href="'+base+path+'"]')});
+      const label=await card.locator('h3').textContent();
+      return {label,path};
+    };
+    const first=await create();
+    const second=await create();
+    assert.notEqual(first.label,second.label);
+    const titles=()=>page.locator('.share article h3').allTextContents();
+    const before=await titles();
+    await page.reload();
+    await page.locator('.share article').nth(1).waitFor();
+    assert.deepEqual(await titles(),before);
+    const revoke=async record=>{
+      const card=page.locator('.share article').filter({hasText:record.label});
+      await card.getByText('Отозвать',{exact:true}).click();
+      assert.ok((await card.getByRole('status').innerText()).includes(record.label.split(' · ')[1]));
+      await card.getByText('Подтвердить отзыв',{exact:true}).click();
+      await card.waitFor({state:'detached'});
+    };
+    const parent=await browser.newContext({viewport:{width:375,height:812}});
+    const status=async record=>(await parent.request.get(base+'/api/parent/'+record.path.split('#')[1])).status();
+    await revoke(second);
+    assert.equal(await status(second),404);
+    assert.equal(await status(first),200);
+    assert.deepEqual(await titles(),[first.label]);
+    await revoke(first);
+    assert.equal(await status(first),404);
+    await parent.close();
+    console.log('PASS two parent links, stable labels, selective revocation at 375px');
     await signOut();
     await other.locator('form').waitFor();
     assert.equal(await other.locator('.campus').count(),0);
