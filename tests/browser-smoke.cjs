@@ -28,7 +28,7 @@ async function smoke(){
       await page.locator('.hero').waitFor();
     }
     async function signOut(){
-      await page.getByLabel('Мой профиль',{exact:true}).filter({visible:true}).first().click();
+      await page.getByRole('button',{name:/^Мой профиль/}).filter({visible:true}).first().click();
       await page.getByText('Выйти',{exact:true}).click();
       await page.locator('form').waitFor();
     }

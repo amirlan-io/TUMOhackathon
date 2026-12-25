@@ -84,7 +84,10 @@ export function adapt(
             "ru-RU",
             { month: "long", timeZone: "UTC" },
           );
-          return stats(m, label[0].toUpperCase() + label.slice(1));
+          return {
+            ...stats(m, label[0].toUpperCase() + label.slice(1)),
+            month: m.month,
+          };
         }),
     ],
     freezeRisk: d.freezeRisk,

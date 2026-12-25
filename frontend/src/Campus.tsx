@@ -83,7 +83,7 @@ export function Campus({
   const profileButton = (
     <button
       type="button"
-      aria-label="Мой профиль"
+      aria-label={`Мой профиль · ${initials}`}
       title="Мой профиль"
       onClick={() => {
         close();

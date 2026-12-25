@@ -740,3 +740,137 @@ main[data-page="schedule"] .title {
     transform: rotate(180deg);
   }
 }
+
+.reviewFreeze {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  gap: 4px;
+  margin: 4px 0 -8px;
+}
+.reviewFreeze:hover {
+  text-decoration: underline;
+}
+.journalMark b {
+  max-width: 44%;
+  text-align: right;
+}
+.journalMark[data-status="absent"] b {
+  color: #ad342b;
+}
+.journalMark[data-status="late"] b {
+  color: #855009;
+}
+.journalMark[data-status="present"] b {
+  color: #406919;
+}
+.onlyAbsences {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  cursor: pointer;
+}
+.onlyAbsences input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--deep);
+  padding: 0;
+}
+.family progress {
+  appearance: none;
+  display: block;
+  overflow: hidden;
+  height: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #eeeef2;
+}
+.family progress::-webkit-progress-bar {
+  background: #eeeef2;
+}
+.family progress::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 8px;
+}
+.family progress::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 8px;
+}
+@media (max-width: 640px) {
+  .family {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  .family .title {
+    margin-bottom: 18px;
+  }
+  .family .title h1 {
+    font-size: 25px;
+    line-height: 1.25;
+    margin-top: 4px;
+  }
+  .family .stack {
+    grid-row: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .family .stack .card {
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+    min-width: 0;
+  }
+  .family .stack h2 {
+    font-size: clamp(12px, 3.6vw, 15px);
+    letter-spacing: -0.015em;
+    color: var(--grey);
+    flex: 1;
+  }
+  .family .stack strong,
+  .family .stack .achievement {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 8px 0 0;
+    color: var(--ink);
+  }
+  .family .stack .achievement svg {
+    width: 24px;
+    height: 24px;
+  }
+  .family .work {
+    padding-top: 14px;
+    padding-bottom: 0;
+  }
+  .family .work .empty {
+    padding: 0;
+    margin: 8px 0;
+  }
+  .family .work p {
+    margin: 6px 0 10px;
+  }
+  .journalFilters button {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .journalMark span {
+    max-width: 62%;
+  }
+  .journalMark time {
+    white-space: nowrap;
+  }
+  .work details summary svg.lucide {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin-left: auto;
+  }
+  .work details[open] summary svg.lucide {
+    transform: rotate(180deg);
+  }
+}

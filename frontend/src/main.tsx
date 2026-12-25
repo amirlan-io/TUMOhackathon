@@ -41,7 +41,11 @@ import { Brand, Learning } from "./programs";
 import { Friends } from "./Friends";
 import { Floor } from "./Floor";
 
-import "@fontsource-variable/manrope/index.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
 
 import "./style.css";
 
@@ -91,6 +95,10 @@ function Login({ done }: { done: () => void }) {
             Логин
             <input
               name="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
               autoComplete={demo ? "off" : "username"}
               readOnly={demo}
               required={!demo}
@@ -102,6 +110,7 @@ function Login({ done }: { done: () => void }) {
             <input
               type="password"
               name="password"
+              enterKeyHint="go"
               aria-label="Пароль"
               autoComplete={demo ? "off" : "current-password"}
               readOnly={demo}
@@ -179,6 +188,7 @@ function Dashboard({
     [failed, fail] = useState(""),
     [attempt, retry] = useState(0),
     [modal, open] = useState(""),
+    [journalPeriod, choosePeriod] = useState("all"),
     [index, choose] = useState(0),
     [level, filter] = useState<number>(),
     [query, setRoom] = useState(""),
@@ -232,6 +242,10 @@ function Dashboard({
     );
   const p = data.profile;
   const page = Object.hasOwn(pageNames, route) ? route : "home";
+  function journal(period: string) {
+    choosePeriod(period);
+    open("journal");
+  }
   function select(i: number, l?: number) {
     choose(i);
     filter(l);
@@ -271,7 +285,7 @@ function Dashboard({
           </div>
         ))}
       </dl>
-      <Risk data={data} />
+      <Risk data={data} review={() => journal("freeze")} />
       <div className="profileActions">
         <Button asChild variant="outline">
           <a href="#share" onClick={() => open("")}>
@@ -325,14 +339,13 @@ function Dashboard({
               </span>
             )}
           </div>
-          {data.freezeRisk && page === "home" && <Risk data={data} />}
+          {data.freezeRisk && page === "home" && (
+            <Risk data={data} review={() => journal("freeze")} />
+          )}
           {page === "home" && (
             <div className="gridMain overview">
               <Hero lesson={data.nextLesson} today={data.today} map={map} />
-              <Attendance
-                stats={data.attendance}
-                open={() => open("journal")}
-              />
+              <Attendance stats={data.attendance} open={journal} />
               {directions}
               <Schedule data={data} map={map} compact />
               <section className="card profileRow">
@@ -354,7 +367,7 @@ function Dashboard({
                 {!data.freezeRisk ? (
                   <Risk data={data} />
                 ) : (
-                  <button onClick={() => open("journal")}>
+                  <button onClick={() => journal("freeze")}>
                     Проверить посещения →
                   </button>
                 )}
@@ -410,7 +423,7 @@ function Dashboard({
           {modal === "tasks" ? (
             <Tasks direction={data.directions[index]} level={level} />
           ) : modal === "journal" ? (
-            <Journal data={data} />
+            <Journal data={data} initial={journalPeriod} />
           ) : (
             profile
           )}

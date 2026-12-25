@@ -424,7 +424,7 @@ export function Attendance({
   open,
 }: {
   stats: Stats[];
-  open?: () => void;
+  open?: (period: string) => void;
 }) {
   const [idx, set] = useState(0);
   const s = stats[idx];
@@ -441,7 +441,7 @@ export function Attendance({
           <button
             aria-label="Журнал посещений"
             className="circle"
-            onClick={open}
+            onClick={() => open(s?.month ?? "all")}
           >
             <ArrowUpRight />
           </button>
@@ -503,38 +503,86 @@ export function Attendance({
     </section>
   );
 }
-export function Journal({ data }: { data: Student }) {
+export function Journal({ data, initial }: { data: Student; initial: string }) {
+  const [period, setPeriod] = useState(initial);
+  const [absences, onlyAbsences] = useState(false);
+  const filters = [
+    { key: "all", label: "Всё время" },
+    ...data.attendance.flatMap((s) =>
+      s.month ? [{ key: s.month, label: s.period }] : [],
+    ),
+    ...(data.freezeRisk ? [{ key: "freeze", label: "8–21 дек." }] : []),
+  ];
+  // This is a view of the supplied attendance marks. The server owns all rates and Freeze decisions.
+  const visible = data.marks.filter((m) => {
+    if (absences && m.status !== "absent") return false;
+    if (period === "freeze")
+      return m.date >= "2026-12-08" && m.date <= "2026-12-21";
+    return period === "all" || m.date.slice(0, 7) === period;
+  });
   return (
     <>
       <p className="muted">
-        В процент входят посещения и опоздания. Занятия с уважительной причиной
-        исключены из расчёта.
+        {period === "freeze"
+          ? "Для проверки Freeze учитываются посещения и опоздания с 8 по 21 декабря включительно. Статус Freeze проверяется отдельно."
+          : "В процент входят посещения и опоздания. Занятия с уважительной причиной исключены из расчёта."}
       </p>
-      {!data.marks.length && <Empty>В журнале ещё нет отметок.</Empty>}
-      {data.marks
-        .slice()
-        .reverse()
-        .map((m, i) => (
-          <div className="entry row" key={i}>
-            <span>
-              {date(m.date)} · {m.mode}
-            </span>
-            <b>
-              {
-                {
-                  present: "На месте",
-                  late: "Опоздание",
-                  absent: "Пропуск",
-                  excused: "Уважительная причина",
-                }[m.status]
-              }
-            </b>
-          </div>
+      <div
+        className="filters journalFilters"
+        role="group"
+        aria-label="Период журнала"
+      >
+        {filters.map(({ key, label }) => (
+          <button
+            key={key}
+            aria-pressed={period === key}
+            onClick={() => setPeriod(key)}
+          >
+            {label}
+          </button>
         ))}
+      </div>
+      <label className="onlyAbsences">
+        <input
+          type="checkbox"
+          checked={absences}
+          onChange={(e) => onlyAbsences(e.target.checked)}
+        />
+        Только пропуски
+      </label>
+      {!visible.length && (
+        <Empty>
+          {absences
+            ? "За этот период пропусков нет."
+            : "За этот период отметок нет."}
+        </Empty>
+      )}
+      {visible.reverse().map((m, i) => (
+        <div className="entry row journalMark" key={i} data-status={m.status}>
+          <span>
+            <time dateTime={m.date}>{date(m.date)}</time> ·{" "}
+            {m.mode === "Self-learning"
+              ? "Самообучение"
+              : m.mode === "Workshop"
+                ? "Воркшоп"
+                : m.mode}
+          </span>
+          <b>
+            {
+              {
+                present: "На месте",
+                late: "Опоздание",
+                absent: "Пропуск",
+                excused: "Уважительная причина",
+              }[m.status]
+            }
+          </b>
+        </div>
+      ))}
     </>
   );
 }
-export function Risk({ data }: { data: Student }) {
+export function Risk({ data, review }: { data: Student; review?: () => void }) {
   return data.freezeRisk ? (
     <aside className="warning">
       <TriangleAlert />
@@ -545,9 +593,16 @@ export function Risk({ data }: { data: Student }) {
             : "Есть риск Freeze"}
         </b>
         <p>
-          Проверьте отметки за 8–21 декабря. Если есть ошибка или нужна помощь,
-          ваш коуч — {data.profile.learning_coach}.
+          {data.profile.status === "Freeze"
+            ? "Уточните причину у коуча."
+            : "С 8 по 21 декабря нет отметок о посещениях или опозданиях."}{" "}
+          Ваш коуч — {data.profile.learning_coach}.
         </p>
+        {review && (
+          <button className="reviewFreeze" onClick={review}>
+            Проверить 8–21 декабря <ChevronRight size={16} />
+          </button>
+        )}
       </div>
     </aside>
   ) : (

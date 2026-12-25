@@ -121,7 +121,23 @@ async function check() {
     await page.locator(".activityPage summary").first().tap();
     await page.locator("details[open]").waitFor();
     await quick("home");
-    const profile = page.locator(".phoneTop button[aria-label='Мой профиль']");
+    // A filter in the overview and its detailed journal must refer to the same month.
+    const month = data.monthlyAttendance.at(-1).month;
+    await page.locator(".attendance .filters button").nth(1).tap();
+    await page.getByLabel("Журнал посещений", { exact: true }).tap();
+    const journal = page.getByRole("dialog", { name: "Журнал посещений" });
+    const marks = journal.locator(".journalMark");
+    const monthEntries = data.attendanceHistory.filter((mark) =>
+      mark.date.startsWith(month),
+    );
+    assert.equal(await marks.count(), monthEntries.length);
+    await journal.getByLabel("Только пропуски").tap();
+    assert.equal(
+      await marks.count(),
+      monthEntries.filter((m) => m.status === "absent").length,
+    );
+    await journal.getByLabel("Закрыть").tap();
+    const profile = page.locator(".phoneTop button[aria-label^='Мой профиль']");
     await profile.tap();
     await page.getByText("На главный экран", { exact: true }).tap();
     await page.locator(".installGuide").waitFor();
@@ -148,7 +164,7 @@ async function check() {
     assert.deepEqual(paths, ["/offline.html", "/retry.js"]);
     assert.deepEqual(errors, []);
     console.log(
-      "PASS mobile touch, shortcuts, schedule, calendar, map, exercises, install help, offline recovery and cache isolation",
+      "PASS mobile touch, shortcuts, schedule, calendar, map, exercises, journal, install help, offline recovery and cache isolation",
     );
   } finally {
     await browser.close();

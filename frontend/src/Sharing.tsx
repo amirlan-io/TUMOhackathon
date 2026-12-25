@@ -207,7 +207,7 @@ export function Family({ token }: { token: string }) {
     };
   }, [retry, token]);
   return (
-    <main>
+    <main className="family">
       <small className="eyebrow">
         Для родителей · Только просмотр {demo && "· Демо"}
       </small>
@@ -243,7 +243,10 @@ export function Family({ token }: { token: string }) {
                       </p>
                       {w.total > 0 && (
                         <progress
-                          style={{ accentColor: trackColor(w.title) }}
+                          style={{
+                            color: trackColor(w.title),
+                            accentColor: trackColor(w.title),
+                          }}
                           className="w-full"
                           aria-label={w.title}
                           value={w.passed}

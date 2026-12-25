@@ -47,6 +47,7 @@ export type Summary = {
 export type Direction = Summary & { activities: Activity[] };
 export type Stats = {
   period: string;
+  month?: string;
   percent: number | null;
   present: number;
   late: number;
