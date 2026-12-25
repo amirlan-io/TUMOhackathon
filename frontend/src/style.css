@@ -1330,6 +1330,9 @@ p[role="alert"] {
 .material section p {
   margin-top: 4px;
 }
+.material section:last-child p {
+  margin-bottom: 0;
+}
 @media (max-width: 960px) {
   .wordmark {
     width: 126px;

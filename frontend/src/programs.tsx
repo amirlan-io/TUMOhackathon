@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Dialog } from "./learning";
-import { Button } from "./components/ui/button";
 import mainLogo from "./assets/programs/tumo.png";
 import { programs, ProgramIcon, type Program } from "./programData";
 
@@ -53,12 +52,6 @@ function Material({ program, close }: { program: Program; close: () => void }) {
             <p>{text}</p>
           </section>
         ))}
-        <Button asChild variant="outline">
-          <a href={program.src} target="_blank" rel="noopener noreferrer">
-            Открыть исходный скриншот
-            <ArrowUpRight />
-          </a>
-        </Button>
       </article>
     </Dialog>
   );
