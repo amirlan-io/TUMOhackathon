@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMO Astana · Проверка доступа</title>
+<link rel="stylesheet" href="/check.css">
+<main>
+<header><b>TUMO <span>Astana</span></b><small id="tag">Проверка API</small></header>
+<h1 id="title">Кабинет ученика</h1>
+<p id="notice" role="status"></p>
+<form hidden id="login">
+<label>Логин<input name="username" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Войти</button>
+</form>
+<section id="facts"></section>
+<section hidden id="tools">
+<h2>Доступ для родителей</h2>
+<p>По ссылке видны только имя, посещаемость и прогресс. Ссылка работает на этом компьютере в течение суток или до остановки сервера.</p>
+<button id="share">Создать ссылку</button>
+<p id="result"></p>
+<div id="links"></div>
+<details><summary>Ответ /api/me</summary><pre id="json"></pre></details>
+<button class="quiet" id="logout">Выйти</button>
+</section>
+</main>
+<script type="module" src="/check.js"></script>
+</html>

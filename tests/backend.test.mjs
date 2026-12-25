@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {makeServer} from '../backend/server.mjs';
+import {attendanceSummary,dashboard} from '../backend/learning.mjs';
+
+const read=file=>readFileSync(new URL('../data/'+file,import.meta.url),'utf8');
+const rows=read('accounts.csv').trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
+const sample=rows.find(([id])=>id==='TA-2018');
+const data=JSON.parse(read('tumo_demo_data.json'));
+test('Official account and both map locations',()=>{
+  const d=dashboard(sample[0]);
+  assert.deepEqual([d.profile.name,d.attendance.percentage,d.attendance.total,d.friends.length,d.freezeRisk],
+    ['Жасмин Утебаева',100,14,5,false]);
+  assert.deepEqual([d.currentWorkshop.id,d.currentWorkshop.svgId,d.currentWorkshop.passed],['W18','room-6',3]);
+  assert.deepEqual([d.nextWorkshop.id,d.nextWorkshop.svgId,d.nextWorkshop.passed],['W33','room-12',3]);
+  assert.equal(d.nextSession.date,'2026-12-22');
+  assert.equal(d.nextSession.time,'14:30-16:30');
+});
+test('Inclusive freeze boundaries and non-excused denominator',()=>{
+  for(const date of ['2026-12-08','2026-12-21']){
+    const summary=attendanceSummary([{date,status:'late'},{date,status:'excused'},{date,status:'absent'}],'Active');
+    assert.equal(summary.percentage,50);
+    assert.equal(summary.freezeRisk,false);
+    assert.equal(attendanceSummary([{date,status:'present'}],'Freeze').freezeRisk,true);
+  }
+  assert.equal( attendanceSummary([{date:'2026-12-07',status:'present'}],'Active').freezeRisk,true);
+});
+test('All learner totals, workshop requirements, friend edges, rooms and empty states',()=>{
+  const risks=[],blocked=new Set();
+  let onboard=0, noCurrent=0, noNext=0;
+  for(const [id] of rows) {
+    const d=dashboard(id);
+    if(d.freezeRisk)risks.push(id);
+    if(!d.profile.skills.length)onboard++;
+    if(!d.currentWorkshop)noCurrent++;
+    if(!d.nextWorkshop)noNext++;
+    const counted=data.attendance.filter(a=>a.learner_id===id&&a.status!=='excused');
+    assert.equal(d.attendance.percentage,Math.round(100*counted.filter(a=>a.status!=='absent').length/counted.length));
+    assert.equal(d.friends.length,data.friends.filter(f=>[f.learner_id,f.friend_id].includes(id)&&f.status==='accepted').length);
+    for(const a of d.activities)if(a.blocked)blocked.add(id+a.id);
+    for(const w of [d.currentWorkshop,d.nextWorkshop,...d.workshopHistory].filter(Boolean)){
+      const expected=data.activities.filter(a=>a.skill===w.skill&&a.branch===(w.level===1?'Level I':'Level II'));
+      assert.equal(w.total,expected.length);
+      assert.equal(w.passed,expected.filter(a=>data.activity_attempts.some(t=>t.learner_id===id&&t.activity_id===a.activity_id&&t.status==='Award')).length);
+    }
+    for(const s of d.schedule){
+      assert.ok(read('map_floor'+s.floor+'.svg').includes('id="'+s.svgId+'"'));
+      if(s.mode!=='Workshop')assert.equal(s.room,'SL');
+    }
+  }
+  assert.deepEqual([rows.length,onboard,noCurrent,noNext,blocked.size],[60,4,28,27,3]);
+  assert.deepEqual(risks.sort(),['TA-2005','TA-2046','TA-2053','TA-2057','TA-2059']);
+});
+test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 60 logins',async t=>{
+  let clock=Date.now();
+  const srv=makeServer({now:()=>clock});
+  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+  t.after(()=>{srv.close();srv.closeAllConnections();});
+  const origin='http://127.0.0.1:'+srv.address().port;
+  async function call(path,status=200,method='GET',cookie='',body,headers={}){
+    const res=await fetch(origin+path,{method,headers:{cookie,'Content-Type':'application/json',...headers},body:body&&JSON.stringify(body)});
+    assert.equal(res.status,status,path);
+    return res;
+  }
+  async function login([id,username,password]){
+    const res=await call('/api/login',200,'POST','',{username,password});
+    const cookie=res.headers.get('set-cookie');
+    assert.match(cookie,/HttpOnly/);
+    return cookie.split(';')[0];
+  }
+  await call('/api/health');
+  await call('/api/me',401);
+  await call('/api/login',403,'POST','',{}, {origin:'https://other.invalid'});
+  await call('/api/login',415,'POST','',{}, {'Content-Type':'text/plain'});
+  for(const p of ['/data/accounts.csv','/data/tumo_demo_data.json','/backend/server.mjs','/README.md']) await call(p,404);
+  await call('/maps/map_floor3.svg');
+  await call('/maps/map_floor2.png');
+  for(const row of rows){
+    const cookie=await login(row);
+    const me=await (await call('/api/me',200,'GET',cookie)).json();
+    assert.equal(me.profile.id,row[0]);
+    assert.ok(!JSON.stringify(me).includes(row[2]));
+  }
+  const a=await login(sample), b=await login(rows[0]);
+  await call('/api/me?learner_id=TA-2001',400,'GET',a);
+  const create=async()=> (await call('/api/parent-links',201,'POST',a)).json();
+  const link=await create(), route='/api/parent/'+link.path.split('#')[1];
+  const shared=await (await call(route)).json();
+  assert.deepEqual(Object.keys(shared).sort(),['attendancePercentage','completedWorkshops','currentWorkshop','name','nextWorkshop','today']);
+  assert.equal(shared.name,'Жасмин Утебаева');
+  assert.equal((await (await call('/api/parent-links',200,'GET',b)).json()).links.length,0);
+  await call('/api/parent-links/'+link.id,404,'DELETE',b);
+  await call('/api/parent-links/'+link.id,200,'DELETE',a);
+  await call(route,404);
+  const expires=await create();
+  await call('/api/logout',200,'POST',a);
+  await call('/api/me',401,'GET',a);
+  clock+=25*3600*1000;
+  await call('/api/parent/'+expires.path.split('#')[1],404);
+  await call('/api/me',401,'GET',b);
+  for(let n=1;n<=6;n++)await call('/api/login',n>5?429:401,'POST','',{username:sample[1],password:'wrong'});
+});

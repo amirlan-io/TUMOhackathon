@@ -1,0 +1,27 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Local build and development output
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+*.tsbuildinfo
+*.log
+*.zip
+*.mp4
+*.mov
+*.webm
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
