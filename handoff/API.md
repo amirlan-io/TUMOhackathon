@@ -23,6 +23,7 @@ server: {
 | Client | Request | Success |
 |---|---|---|
 | tumo.login(username,password) | POST /api/login with JSON {username,password} | 200, HttpOnly cookie |
+| tumo.session() | GET /api/session | 200 {id} |
 | tumo.me() | GET /api/me | 200 Dashboard |
 | tumo.logout() | POST /api/logout | 200, session destroyed |
 | tumo.createLink() | POST /api/parent-links | 201 {id,path,expiresAt} |

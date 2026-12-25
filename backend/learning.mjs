@@ -31,6 +31,7 @@ function activityState(a, attempts) {
   const passed = history.some(t => t.status === 'Award');
   const rejects = history.filter(t => t.status === 'Reject').length;
   return {id:a.activity_id,title:a.title,skill:a.skill,branch:a.branch,requiredFor:a.prerequisite_for||null,
+    history:history.map(({attempt,submitted,status,wl_feedback})=>({attempt,submitted,status,feedback:wl_feedback})),
     passed,blocked:!passed && rejects>=3,rejects,attempts:history.length,
     lastStatus:last?.status??null,feedback:last?.wl_feedback||null};
 }
@@ -54,7 +55,8 @@ function upcoming(l, current, next) {
     const days=w?.days??l.pair_days;
     if (!days.split(',').map(d=>d.trim()).includes(weekday)) continue;
     result.push({date,weekday,days,time:w?.time??l.pair_time,mode:w?'Workshop':l.stage,
-      title:w?.title??l.stage,...location(w?.room??'SL')});
+      title:w?.title??(l.stage==='Self-learning'?'Самообучение':l.stage),
+      leader:w?.leader??l.learning_coach,skill:w?.skill??null,...location(w?.room??'SL')});
   }
   return result;
 }

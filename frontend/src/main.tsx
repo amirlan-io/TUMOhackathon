@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { api, demo, message } from "./api";
+import { api, demo, message, session, sessionEvents } from "./api";
 import { Failure } from "./failure";
 import type { Student } from "./model";
 import {
@@ -93,14 +93,16 @@ function Login({ done }: { done: () => void }) {
               pattern=".*\S.*"
             />
           </label>
-          <input
-            type="password"
-            name="password"
-            aria-label="Пароль"
-            autoComplete={demo ? "off" : "current-password"}
-            readOnly={demo}
-            required={!demo}
-          />
+          <label>
+            Пароль
+            <input
+              type="password"
+              name="password"
+              autoComplete={demo ? "off" : "current-password"}
+              readOnly={demo}
+              required={!demo}
+            />
+          </label>
           {error && <p role="alert">{error}</p>}
           <Button type="submit" disabled={busy}>
             {busy ? "Входим…" : "Войти"}
@@ -171,6 +173,30 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
       active = false;
     };
   }, [attempt]);
+  const learnerId = data?.learnerId;
+  useEffect(() => {
+    if (demo || !learnerId) return;
+    let active = true;
+    async function verify() {
+      try {
+        const current = await session();
+        if (active && current.id !== learnerId) goLogin();
+      } catch (e) {
+        if (active && e instanceof Failure && e.status === 401) goLogin();
+      }
+    }
+    const timer = setInterval(verify, 60000);
+    window.addEventListener("focus", verify);
+    window.addEventListener("pageshow", verify);
+    sessionEvents?.addEventListener("message", verify);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", verify);
+      window.removeEventListener("pageshow", verify);
+      sessionEvents?.removeEventListener("message", verify);
+    };
+  }, [learnerId]);
   useEffect(() => {
     open("");
     window.scrollTo(0, 0);

@@ -75,7 +75,7 @@ export function makeServer({now=Date.now}={}){
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
-    res.setHeader('Content-Security-Policy',"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:");
+    res.setHeader('Content-Security-Policy',"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:");
     function json(code,obj){
       res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});
       res.end(JSON.stringify(obj));
@@ -138,8 +138,9 @@ export function makeServer({now=Date.now}={}){
       const session=sessions.get(key);
       if(!session) throw httpError(401,'sign_in_required');
       const owner=session.id;
+      if(path==='/api/session' && method==='GET') return json(200,{id:owner});
       if(path==='/api/me'&&method==='GET') return json(200,dashboard(owner));
-      const mine=[...links.values()].filter(l=>l.owner===owner);
+      const mine=[...links.values()].filter(l=>l.owner===owner).reverse();
       const metadata=l=>({id:l.id,expiresAt:new Date(l.until).toISOString()});
       if(path==='/api/parent-links'){
         if(method==='GET') return json(200,{links:mine.map(metadata)});

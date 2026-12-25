@@ -39,8 +39,15 @@ export function Share({
       }
       setConfirm("");
     } catch (e) {
-      if (e instanceof Failure && e.status === 401) expired();
-      else setNote(message(e));
+      if (id && e instanceof Failure && e.status === 404) {
+        update(links.filter((l) => l.id !== id));
+        setConfirm("");
+        setNote("Ссылка уже недействительна");
+      } else if (e instanceof Failure && e.status === 401) {
+        expired();
+      } else {
+        setNote(message(e));
+      }
     } finally {
       setBusy(false);
     }
@@ -59,9 +66,9 @@ export function Share({
         Отправляйте ссылку только тем, кому доверяете. Любой, кто её получит,
         сможет открыть сводку до окончания срока или отзыва доступа.
       </p>
-      {demo && (
-        <p className="notice">Демо · Ссылки работают только в этом браузере.</p>
-      )}
+      <p className="notice">{demo
+        ? "Демо · Ссылки работают только в этом браузере."
+        : "Локальная версия · Откройте ссылку на этом компьютере. Доступ действует 24 часа или до перезапуска сервера."}</p>
       <Button onClick={() => change()} disabled={busy}>
         <Link2 />
         {busy ? "Подождите…" : "Создать ссылку"}

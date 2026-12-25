@@ -228,7 +228,7 @@ export function Timetable({ data, map }: { data: Student; map: OpenMap }) {
               }
             >
               <b>{l.day}</b>
-              <span>Tumo Astana</span>
+              <span>{l.title} · {roomName(l.room)}</span>
               <strong>{l.time.replace(/\s*[-–]\s*/, " - ")}</strong>
             </button>
           ))}
@@ -340,6 +340,12 @@ export function Skills({
 }
 export function Exercises({ data }: { data: Student }) {
   const [choice, set] = useState(0);
+  if (data.orientation) return (
+    <section className="card activityPage">
+      <h2>Задания онбординга</h2>
+      <Tasks direction={data.orientation} />
+    </section>
+  );
   const d = data.directions[choice];
   if (!d) return <Empty>Упражнения появятся после выбора направления.</Empty>;
   return (
@@ -361,7 +367,7 @@ export function Exercises({ data }: { data: Student }) {
 }
 export function Portfolio({ data }: { data: Student }) {
   const complete = data.workshops.filter((w) => w.status === "Complete");
-  const awards = data.directions.flatMap((d) =>
+  const awards = (data.orientation ? [data.orientation] : data.directions).flatMap((d) =>
     d.activities
       .filter((a) => a.state === "Award")
       .map((a) => ({ skill: d.skill, title: a.title })),

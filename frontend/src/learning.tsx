@@ -163,6 +163,7 @@ export function Tasks({
   level?: number;
 }) {
   const [filter, set] = useState(level ? "Level " + level : "Все");
+  const orientation = direction.skill === "Онбординг";
   const visible = direction.activities.filter(
     (a) =>
       filter === "Все" ||
@@ -173,11 +174,13 @@ export function Tasks({
   return (
     <>
       <p className="muted">
-        Принято активностей — {direction.done} из {direction.total}. Для записи
-        выберите уровень и проверьте обязательные задания.
+        {orientation
+          ? "Принято вводных заданий: " + direction.done + ". Направления ещё не выбраны."
+          : "Принято активностей — " + direction.done + " из " + direction.total +
+            ". Для записи выберите уровень и проверьте обязательные задания."}
       </p>
       <div className="filters">
-        {["Все", "Level 1", "Level 2", "Осталось"].map((x) => (
+        {(orientation ? ["Все", "Осталось"] : ["Все", "Level 1", "Level 2", "Осталось"]).map((x) => (
           <button key={x} aria-pressed={x === filter} onClick={() => set(x)}>
             {x}
           </button>
@@ -220,7 +223,7 @@ export function Tasks({
               <b>
                 Попытка {t.attempt} · {t.status}
               </b>{" "}
-              {t.submitted && " · " + date(t.submitted)}
+              {t.submitted && " · " + date(t.submitted, true)}
               <p>{t.wl_feedback}</p>
             </div>
           ))}

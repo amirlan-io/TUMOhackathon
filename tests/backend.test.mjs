@@ -14,6 +14,10 @@ test('Official account and both map locations',()=>{
     ['Жасмин Утебаева',100,14,5,false]);
   assert.deepEqual([d.currentWorkshop.id,d.currentWorkshop.svgId,d.currentWorkshop.passed],['W18','room-6',3]);
   assert.deepEqual([d.nextWorkshop.id,d.nextWorkshop.svgId,d.nextWorkshop.passed],['W33','room-12',3]);
+  const history=d.activities.find(a=>a.id==='ANI-02').history;
+  assert.deepEqual(history.map(t=>t.status),['Reject','Award']);
+  assert.ok(history.every(t=>t.submitted && t.feedback));
+  assert.equal(d.nextSession.leader,d.currentWorkshop.leader);
   assert.equal(d.nextSession.date,'2026-12-22');
   assert.equal(d.nextSession.time,'14:30-16:30');
 });
@@ -32,7 +36,17 @@ test('All learner totals, workshop requirements, friend edges, rooms and empty s
   for(const [id] of rows) {
     const d=dashboard(id);
     if(d.freezeRisk)risks.push(id);
-    if(!d.profile.skills.length)onboard++;
+    if(!d.profile.skills.length){
+      onboard++;
+      assert.ok(d.activities.length>0 && d.activities.every(a=>a.branch==='Orientation'));
+    }
+    const submitted=data.activity_attempts.filter(t=>t.learner_id===id);
+    assert.equal(d.activities.flatMap(a=>a.history).length,submitted.length);
+    for (const a of d.activities) {
+      assert.deepEqual(a.history,submitted.filter(t=>t.activity_id===a.id)
+        .sort((x,y)=>x.attempt-y.attempt)
+        .map(t=>({attempt:t.attempt,submitted:t.submitted,status:t.status,feedback:t.wl_feedback})));
+    }
     if(!d.currentWorkshop)noCurrent++;
     if(!d.nextWorkshop)noNext++;
     const counted=data.attendance.filter(a=>a.learner_id===id&&a.status!=='excused');
@@ -71,6 +85,7 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   }
   await call('/api/health');
   await call('/api/me',401);
+  await call('/api/session',401);
   await call('/api/login',403,'POST','',{}, {origin:'https://other.invalid'});
   await call('/api/login',415,'POST','',{}, {'Content-Type':'text/plain'});
   for(const p of ['/data/accounts.csv','/data/tumo_demo_data.json','/backend/server.mjs','/README.md']) await call(p,404);
@@ -84,6 +99,7 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   }
   const a=await login(sample), b=await login(rows[0]);
   await call('/api/me?learner_id=TA-2001',400,'GET',a);
+  assert.deepEqual(await (await call('/api/session',200,'GET',a)).json(),{id:sample[0]});
   const create=async()=> (await call('/api/parent-links',201,'POST',a)).json();
   const link=await create(), route='/api/parent/'+link.path.split('#')[1];
   const shared=await (await call(route)).json();
@@ -96,6 +112,7 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   const expires=await create();
   await call('/api/logout',200,'POST',a);
   await call('/api/me',401,'GET',a);
+  await call('/api/session',401,'GET',a);
   clock+=25*3600*1000;
   await call('/api/parent/'+expires.path.split('#')[1],404);
   await call('/api/me',401,'GET',b);

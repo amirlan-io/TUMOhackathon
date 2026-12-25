@@ -20,6 +20,12 @@ type Counts = {
   percentage: number | null;
 };
 export type Activity = {
+  history: {
+    attempt: number;
+    submitted: string;
+    status: "Reject" | "Award" | "Pending";
+    feedback: string;
+  }[];
   id: string;
   title: string;
   skill: string;
@@ -48,6 +54,8 @@ export type Workshop = Place & {
   total: number;
 };
 export type Session = Place & {
+  leader: string;
+  skill: string | null;
   date: string;
   weekday: string;
   days: string;

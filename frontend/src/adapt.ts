@@ -39,15 +39,12 @@ function activity(a: ServerActivity): Activity {
     branch: a.branch,
     prerequisite_for: a.requiredFor ?? "",
     state: a.passed ? "Award" : a.blocked ? "Blocked" : (a.lastStatus ?? "New"),
-    attempts: a.lastStatus
-      ? [
-          {
-            attempt: a.attempts,
-            status: a.lastStatus,
-            wl_feedback: a.feedback ?? "",
-          },
-        ]
-      : [],
+    // An already-running older server only returns the latest attempt.
+    attempts: a.history?.map(({ attempt, submitted, status, feedback }) => ({
+      attempt, submitted, status, wl_feedback: feedback,
+    })) ?? (a.lastStatus ? [{
+      attempt: a.attempts, status: a.lastStatus, wl_feedback: a.feedback ?? "",
+    }] : []),
   };
 }
 export function adapt(
@@ -56,7 +53,17 @@ export function adapt(
 ): Student {
   const [first, ...rest] = d.profile.name.split(" ");
   const p = d.profile;
+  function group(skill: string, rows: ServerActivity[]) {
+    const done = rows.filter((a) => a.passed).length;
+    return {
+      skill, done, total: rows.length,
+      percent: rows.length ? Math.round((100 * done) / rows.length) : 0,
+      activities: rows.map(activity),
+    };
+  }
   return {
+    learnerId: p.id,
+    orientation: p.skills.length ? undefined : group("Онбординг", d.activities),
     today: d.today,
     profile: {
       first_name: first,
@@ -87,18 +94,9 @@ export function adapt(
     workshops: [d.currentWorkshop, d.nextWorkshop, ...d.workshopHistory]
       .filter((w): w is ServerWorkshop => w !== null)
       .map(workshop),
-    directions: p.skills.map((skill) => {
-      const rows = d.activities.filter((a) => a.skill === skill);
-      // Only size the visual progress bar. The server determines which activities passed.
-      const done = rows.filter((a) => a.passed).length;
-      return {
-        skill,
-        done,
-        total: rows.length,
-        percent: rows.length ? Math.round((100 * done) / rows.length) : 0,
-        activities: rows.map(activity),
-      };
-    }),
+    directions: p.skills.map((skill) =>
+      group(skill, d.activities.filter((a) => a.skill === skill)),
+    ),
     friends: d.friends,
     parentLinks,
   };

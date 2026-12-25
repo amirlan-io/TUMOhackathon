@@ -4,7 +4,7 @@ export type Lesson = Room & {
   date: string;
   time: string;
   leader?: string;
-  skill?: string;
+  skill?: string | null;
 };
 export type Workshop = Room & {
   title: string;
@@ -61,6 +61,8 @@ export type Mark = {
 export type ParentLink = { id: string; expiresAt: string; url?: string };
 export type { ParentSummary as Parent } from "./contract";
 export type Student = {
+  learnerId?: string;
+  orientation?: Direction;
   today: string;
   profile: {
     first_name: string;

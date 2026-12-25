@@ -31,10 +31,18 @@ async function request<T>(
     return undefined as T;
   return response.json();
 }
+export const sessionEvents = !demo && typeof BroadcastChannel !== "undefined"
+  ? new BroadcastChannel("tumo-session") : null;
+export const session = () => request<{ id: string }>("session");
 const live = {
-  login: (username: string, password: string) =>
-    request<void>("login", "POST", { username, password }),
-  logout: () => request<void>("logout", "POST"),
+  login: async (username: string, password: string) => {
+    await request<void>("login", "POST", { username, password });
+    sessionEvents?.postMessage("changed");
+  },
+  logout: async () => {
+    await request<void>("logout", "POST");
+    sessionEvents?.postMessage("changed");
+  },
   me: async (): Promise<Student> => {
     const [dashboard, access] = await Promise.all([
       request<Dashboard>("me"),
