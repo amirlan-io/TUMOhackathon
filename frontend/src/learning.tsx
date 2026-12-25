@@ -1,3 +1,4 @@
+import { trackColor } from "./trackColors";
 import { programs, ProgramIcon } from "./programData";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
@@ -83,7 +84,16 @@ export function Tile({ skill, index = 0 }: { skill: string; index?: number }) {
         <ProgramIcon program={item} />
       </span>
     );
-  const Icon = skill === "Веб-разработка" ? Monitor : GraduationCap;
+  if (skill === "Веб-разработка")
+    return (
+      <span
+        className="tile webTrack"
+        style={{ backgroundColor: trackColor(skill) }}
+      >
+        <Monitor />
+      </span>
+    );
+  const Icon = GraduationCap;
   return (
     <span className={"tile c" + (index % 4)}>
       <Icon />
@@ -130,8 +140,10 @@ export function Directions({
                 aria-valuenow={item.percent}
               >
                 <div
-                  className={"c" + (i % 4)}
-                  style={{ width: item.percent + "%" }}
+                  style={{
+                    width: item.percent + "%",
+                    backgroundColor: trackColor(item.skill),
+                  }}
                 />
               </div>
             </div>
@@ -394,7 +406,7 @@ const marks = {
   excused: "По уважительной",
 };
 const keys = Object.keys(marks) as (keyof typeof marks)[];
-const colors = ["#536bc0", "#f0ad4e", "#f04438", "#c0c5d1"];
+const colors = ["var(--brand)", "#f0ad4e", "#f04438", "#c0c5d1"];
 export function Attendance({
   stats,
   open,

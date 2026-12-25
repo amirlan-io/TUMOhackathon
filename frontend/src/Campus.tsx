@@ -1,3 +1,4 @@
+import { trackColor } from "./trackColors";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ChevronLeft,
@@ -323,7 +324,7 @@ export function Skills({
                   cx="50"
                   cy="50"
                   r="46"
-                  stroke="var(--blue)"
+                  stroke={trackColor(d.skill)}
                   pathLength="100"
                   strokeDasharray={d.percent + " 100"}
                 />

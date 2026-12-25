@@ -44,7 +44,7 @@ node backend/server.mjs
 ### Интерфейс и данные
 
 - React, TypeScript, Vite, Tailwind CSS, локальная кнопка по модели shadcn/ui, Lucide React, Recharts и Motion.
-- Палитра из публичной [страницы входа TUMO Astana](https://ast.tumo.world/) и её стилей [login.css](https://ast.tumo.world/assets/8f316640/css/login.css) и [common.css](https://ast.tumo.world/assets/8f316640/css/common.css?v=5). Основной синий #536BC0, текст #212125, вторичный текст #6A6A75, фон меню #F7F7F8, границы #E5E5E8, белый #FFFFFF. Шрифт Manrope с кириллицей включён локально. Студенческий кабинет оформлен самостоятельно.
+- Палитра из публичной [страницы входа TUMO Astana](https://ast.tumo.world/) и её стилей [login.css](https://ast.tumo.world/assets/8f316640/css/login.css) и [common.css](https://ast.tumo.world/assets/8f316640/css/common.css?v=5). Для входа сохранён синий #536BC0. В кабинете используется #CA7ED4 и цвета всех 11 направлений с [сайта TUMO Astana](https://astana.tumo.kz/). Цвет прогресса выбирается по названию направления в src/trackColors.ts. Основной текст #212125, вторичный текст #6A6A75, фон меню #F7F7F8, границы #E5E5E8, белый #FFFFFF. Шрифт Manrope с кириллицей включён локально. Студенческий кабинет оформлен самостоятельно.
 - Две схемы и подсказки по помещениям в src/assets взяты из выданных SVG и rooms.csv. Иллюстрация хлопушки декоративная.
 - Два снимка ответов в demo подготовлены из вымышленного набора для проверки интерфейса. В рабочей сборке используется только API. Исходные таблицы учеников и паролей в браузер передавать нельзя.
 

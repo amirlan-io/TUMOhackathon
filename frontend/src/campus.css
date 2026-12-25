@@ -85,7 +85,7 @@
   width: 30px;
   height: 30px;
   flex: none;
-  filter: brightness(1.08);
+  filter: hue-rotate(68deg) brightness(1.12);
   mix-blend-mode: multiply;
 }
 .railTools {
@@ -94,7 +94,7 @@
   gap: 4px;
 }
 .railTools a {
-  color: var(--blue);
+  color: var(--brand);
 }
 .railTools a svg.lucide,
 .phoneTop button svg.lucide {
@@ -195,7 +195,7 @@ main[data-page="schedule"] .title {
   background: var(--hover);
 }
 .slots button:hover {
-  background: #e5e8f5;
+  background: var(--tint);
 }
 .slots b {
   font-size: 29px;
@@ -252,9 +252,9 @@ main[data-page="schedule"] .title {
   background: radial-gradient(
     circle closest-side,
     white 40%,
-    #f7f7fb 41%,
-    #f7f7fb 71%,
-    #d9ddf2 72%,
+    #fcf7fc 41%,
+    #fcf7fc 71%,
+    #ebd2ee 72%,
     white 73%
   );
 }

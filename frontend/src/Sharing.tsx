@@ -1,3 +1,4 @@
+import { trackColor } from "./trackColors";
 import { useEffect, useState } from "react";
 import { api, demo, message } from "./api";
 import { Failure } from "./failure";
@@ -221,6 +222,7 @@ export function Family({ token }: { token: string }) {
                       </p>
                       {w.total > 0 && (
                         <progress
+                          style={{ accentColor: trackColor(w.title) }}
                           className="w-full"
                           aria-label={w.title}
                           value={w.passed}
