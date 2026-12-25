@@ -1,0 +1,16 @@
+{
+  "today": "2026-12-22",
+  "name": "Жасмин Утебаева",
+  "attendancePercentage": 100,
+  "completedWorkshops": 1,
+  "currentWorkshop": {
+    "title": "Animation Level 1",
+    "passed": 3,
+    "total": 3
+  },
+  "nextWorkshop": {
+    "title": "Motion Design Level 1",
+    "passed": 3,
+    "total": 3
+  }
+}

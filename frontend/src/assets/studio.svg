@@ -1,0 +1,30 @@
+<svg viewBox="0 0 350 280" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#ffffff"/></pattern>
+<pattern id="stripes" width="44" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="22" height="32" fill="#fffdf3"/></pattern>
+</defs>
+<path d="M27 188C-7 135 129 43 230 64S357 180 272 226 65 249 27 188" fill="url(#dots)" opacity=".45"/>
+<g stroke="#212125" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 140C34 86 23 60 61 60C75 60 85 76 64 81C42 85 15 51 28 27M245 209C322 254 338 184 299 193C278 199 311 249 334 237" stroke-dasharray="6 7" stroke-width="2.5"/>
+<path d="m22 124 14-5 4-17 6 15 16 4-15 7-3 17-8-16zM278 57l15-6 3-17 7 16 16 3-14 7-4 16-7-15z" fill="#fffef8"/>
+<path d="m293 95 14-11m-10 25 22-3M84 43 72 24m28 13-1-20"/>
+<g transform="rotate(-11 178 156)">
+<rect x="80" y="119" width="193" height="123" rx="10" fill="#212125"/>
+<rect x="72" y="111" width="193" height="123" rx="9" fill="#ffe500"/>
+<path d="M73 119h192v23H73z" fill="#17171e"/>
+<path d="M73 119h192v23H73z" fill="url(#stripes)"/>
+<g transform="rotate(-18 77 116)">
+<rect x="70" y="88" width="198" height="28" rx="4" fill="#212125"/>
+<rect x="70" y="88" width="198" height="28" rx="4" fill="url(#stripes)"/>
+</g>
+<path d="M71 92q0-6 6-6h10l23 46q3 10-6 10H72Z" fill="#292933"/>
+<path d="M81 98h.1m4 31h.1" stroke="#fff" stroke-width="7"/>
+<path d="M91 160h39m-39 11h24m88 32h45m-29 11h29" stroke-width="3"/>
+<circle cx="171" cy="190" r="32" fill="#212125"/>
+<circle cx="167" cy="186" r="32" fill="#fffdf6"/>
+<path d="m160 172 21 14-21 14Z" fill="#212125"/>
+</g>
+<path d="m41 191 15 15 21-13-3 23 24 5-21 12 10 19-24-7-10 19-5-22-24 5 15-18-18-13 22-1z" fill="#8dc641"/>
+<path d="M253 252h19m-9-10 1 20M230 31l8-12m4 20 15-3"/>
+</g></svg>
+

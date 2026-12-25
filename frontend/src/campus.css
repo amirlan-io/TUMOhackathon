@@ -1,0 +1,463 @@
+.campus {
+  --rail: 319px;
+  --type: #070a14;
+  --hover: #eeeef0;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: white;
+}
+.campus.narrow {
+  --rail: 82px;
+}
+.desktopRail {
+  position: sticky;
+  align-self: start;
+  top: 0;
+  height: 100dvh;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  height: 100%;
+  overflow: auto;
+  background: var(--wash);
+  padding: 0 15px 20px;
+  color: var(--type);
+  scrollbar-width: thin;
+}
+.railTop,
+.railTools,
+.phoneTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.railTop {
+  height: 109px;
+  flex: none;
+  padding: 0 0 0 9px;
+}
+.railTop img {
+  width: 192px;
+}
+.railTop button,
+.railTools a,
+.railTools button,
+.phoneTop button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.railTop button:hover,
+.railTools a:hover,
+.railTools a[aria-current],
+.railTools button:hover,
+.phoneTop button:hover {
+  background: var(--hover);
+}
+.railTop button svg.lucide {
+  stroke-width: 3;
+}
+.routeList a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 20px;
+  min-height: 70px;
+  border-radius: 13px;
+  line-height: 1.25;
+  font-size: 20px;
+  font-weight: 450;
+}
+.routeList a[aria-current] {
+  font-weight: 800;
+  background: var(--hover);
+  color: #212125;
+}
+.routeList a:hover {
+  background: var(--hover);
+}
+.routeIcon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  filter: brightness(1.08);
+  mix-blend-mode: multiply;
+}
+.railTools {
+  margin-top: auto;
+  padding: 22px 14px 0;
+  gap: 4px;
+}
+.railTools a {
+  color: var(--blue);
+}
+.railTools a svg.lucide,
+.phoneTop button svg.lucide {
+  width: 23px;
+  height: 23px;
+}
+.narrow .desktopRail :is(.routeList span, .railTop a) {
+  display: none;
+}
+.narrow .desktopRail :is(.routeList a, .railTop) {
+  justify-content: center;
+  padding: 0;
+}
+.narrow .desktopRail .railTools {
+  flex-direction: column;
+  padding-inline: 0;
+}
+.phoneTop {
+  display: none;
+}
+.phoneRail {
+  width: min(319px, 94vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+}
+.canvas {
+  container-type: inline-size;
+}
+.canvas main {
+  width: 100%;
+  margin: 0;
+  padding: 34px 40px 50px;
+  min-height: 100dvh;
+}
+.canvas main:not([data-page="home"]) .title h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--type);
+}
+.canvas main[data-page="home"] {
+  background: #fafafb;
+}
+.canvas .gridMain {
+  grid-template-columns: minmax(0, 1.5fr) minmax(390px, 1fr);
+}
+.canvas .gridMain,
+.skillView,
+.portfolio {
+  max-width: 1300px;
+}
+.canvas .hero h2 {
+  font-size: clamp(23px, 2.7cqw, 35px);
+}
+.canvas .hero img {
+  width: 43%;
+}
+.canvas .program-switch {
+  max-width: 480px;
+}
+.canvas .gridMain .card {
+  padding: 22px;
+}
+.timetable {
+  color: var(--type);
+}
+main[data-page="schedule"] .title {
+  margin-bottom: 40px;
+}
+.timetable section + section {
+  margin-top: 30px;
+  padding-top: 29px;
+  border-top: 1px solid #e5e5e8;
+}
+.timetable h2 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  font-weight: 750;
+  margin-bottom: 11px;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 370px));
+  gap: 16px;
+}
+.slots button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  min-height: 153px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--hover);
+}
+.slots button:hover {
+  background: #e5e8f5;
+}
+.slots b {
+  font-size: 29px;
+  letter-spacing: -0.02em;
+}
+.slots span {
+  font-weight: 450;
+  font-size: 20px;
+  color: var(--soft);
+  margin: 3px 0 10px;
+}
+.slots strong {
+  font-size: 26px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.canvas main[data-page="labs"] {
+  position: relative;
+  padding: 30px 32px;
+}
+.noLabs {
+  position: absolute;
+  inset: 52% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 40px);
+  text-align: center;
+  color: var(--type);
+  font-size: 20px;
+  line-height: 1.45;
+}
+.noLabs svg {
+  width: 143px;
+  margin: 0 auto 20px;
+}
+.noLabs b {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+.skillView,
+.portfolio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.wheel {
+  position: relative;
+  width: min(100%, 510px);
+  margin: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    white 40%,
+    #f7f7fb 41%,
+    #f7f7fb 71%,
+    #d9ddf2 72%,
+    white 73%
+  );
+}
+.wheelCore {
+  text-align: center;
+  color: var(--deep);
+  font-size: clamp(15px, 2cqw, 24px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.wheel button {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 3%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: white;
+}
+.wheel button:hover {
+  transform: scale(1.04);
+}
+.wheel button > svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 6px;
+}
+.wheel .tile {
+  width: 44%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.wheel button b {
+  font-size: clamp(12px, 1.6cqw, 17px);
+}
+.activityPage {
+  max-width: 880px;
+}
+.activityPage .filters,
+.activityPage .muted {
+  margin-bottom: 18px;
+}
+@container (max-width:1090px) {
+  .canvas main {
+    padding-inline: 26px;
+  }
+  .canvas .gridMain {
+    grid-template-columns: minmax(0, 1.4fr) minmax(355px, 1fr);
+    gap: 16px;
+  }
+  .canvas .gridMain .card {
+    padding: 18px;
+  }
+  .canvas .stats {
+    gap: 10px;
+  }
+  .canvas .hero {
+    padding: 22px;
+  }
+  .canvas .legend {
+    font-size: 12px;
+  }
+}
+@container (max-width:940px) {
+  .canvas .gridMain,
+  .skillView,
+  .portfolio,
+  .canvas .mapGrid {
+    grid-template-columns: 100%;
+  }
+  .canvas .overview .schedule {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .canvas .hero img {
+    width: min(43%, 270px);
+  }
+  .canvas .stats {
+    justify-content: center;
+    gap: 18px;
+  }
+  .canvas .legend {
+    max-width: 240px;
+  }
+  .canvas .hero > div {
+    width: 65%;
+  }
+  .canvas .programs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1100px) {
+  .campus {
+    display: block;
+  }
+  .desktopRail {
+    display: none;
+  }
+  .phoneTop {
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 3;
+    height: 64px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .phoneTop img {
+    width: 160px;
+  }
+  .railTop {
+    height: 78px;
+  }
+  .routeList a {
+    min-height: 62px;
+    font-size: 18px;
+  }
+  .railTools {
+    padding-top: 16px;
+  }
+  .canvas main {
+    min-height: calc(100dvh - 64px);
+  }
+}
+@media (max-width: 640px) {
+  .canvas main,
+  .canvas main[data-page="labs"] {
+    padding: 24px 16px 38px;
+  }
+  .canvas main:not([data-page="home"]) .title h1 {
+    font-size: 26px;
+  }
+  .canvas .title {
+    margin-bottom: 22px;
+  }
+  .canvas main[data-page="schedule"] .title {
+    margin-bottom: 28px;
+  }
+  .canvas .hero > div {
+    width: 100%;
+  }
+  .canvas .hero img {
+    width: 39%;
+  }
+  .canvas .hero {
+    padding: 22px 18px;
+  }
+  .canvas .stats {
+    gap: 8px;
+  }
+  .canvas .program-switch button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .slots {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .slots button {
+    min-height: 126px;
+    padding: 16px 18px;
+  }
+  .slots b {
+    font-size: 24px;
+  }
+  .slots strong {
+    font-size: 22px;
+  }
+  .slots span,
+  .noLabs {
+    font-size: 17px;
+  }
+  .timetable h2 {
+    font-size: 18px;
+  }
+  .timetable section + section {
+    margin-top: 23px;
+    padding-top: 22px;
+  }
+  .noLabs {
+    position: static;
+    transform: none;
+    margin: clamp(55px, 16vh, 150px) auto 0;
+  }
+}
+@media (max-height: 490px) {
+  .noLabs {
+    position: static;
+    transform: none;
+    margin: 35px auto 0;
+  }
+}
+
+.timetable h2 small {
+  display: inline;
+  font-size: 14px;
+  margin-left: 10px;
+  white-space: nowrap;
+}

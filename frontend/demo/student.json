@@ -1,0 +1,711 @@
+{
+  "today": "2026-12-22",
+  "profile": {
+    "first_name": "Жасмин",
+    "last_name": "Утебаева",
+    "learning_coach": "Нурай Ергазиева",
+    "status": "Active",
+    "stage": "Self-learning",
+    "pair_days": "Вт, Пт",
+    "pair_time": "14:30-16:30"
+  },
+  "nextLesson": {
+    "floor": 3,
+    "room": "6",
+    "time": "14:30-16:30",
+    "skill": "Анимация",
+    "date": "2026-12-22",
+    "leader": "Диана Ким",
+    "title": "Анимация · Уровень 1"
+  },
+  "week": [
+    {
+      "floor": 3,
+      "room": "6",
+      "time": "14:30-16:30",
+      "skill": "Анимация",
+      "date": "2026-12-22",
+      "leader": "Диана Ким",
+      "title": "Анимация · Уровень 1"
+    },
+    {
+      "floor": 3,
+      "room": "6",
+      "time": "14:30-16:30",
+      "skill": "Анимация",
+      "date": "2026-12-25",
+      "leader": "Диана Ким",
+      "title": "Анимация · Уровень 1"
+    }
+  ],
+  "workshops": [
+    {
+      "skill": "3D-моделирование",
+      "title": "3D Modeling Level 1",
+      "level": 1,
+      "days": "Вт, Пт",
+      "time": "14:30-16:30",
+      "start_date": "2026-11-02",
+      "end_date": "2026-11-28",
+      "workshop_leader": "Нурлан Абдрахманов",
+      "floor": 3,
+      "room": "5",
+      "status": "Complete"
+    },
+    {
+      "skill": "Анимация",
+      "title": "Animation Level 1",
+      "level": 1,
+      "days": "Вт, Пт",
+      "time": "14:30-16:30",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-26",
+      "workshop_leader": "Диана Ким",
+      "floor": 3,
+      "room": "6",
+      "status": "Ongoing"
+    },
+    {
+      "skill": "Моушн-дизайн",
+      "title": "Motion Design Level 1",
+      "level": 1,
+      "days": "Вт, Пт",
+      "time": "14:30-16:30",
+      "start_date": "2027-01-11",
+      "end_date": "2027-02-06",
+      "workshop_leader": "Ерлан Касымов",
+      "floor": 3,
+      "room": "12",
+      "status": "Subscribed"
+    }
+  ],
+  "directions": [
+    {
+      "skill": "3D-моделирование",
+      "done": 4,
+      "total": 14,
+      "percent": 29,
+      "activities": [
+        {
+          "title": "The 3D World",
+          "branch": "Orientation",
+          "prerequisite_for": "",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2025-04-28",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "3D Modeling Basics",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2026-08-21",
+              "wl_feedback": "Аккуратно и вовремя, так держать."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "3D Puzzle",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2026-10-19",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Polygon: Behind the 3D Model",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Reject",
+              "attempt": 1,
+              "submitted": "2026-08-22",
+              "wl_feedback": "У персонажа больше 2000 полигонов, для low-poly нужно до 1000. Упрости модель."
+            },
+            {
+              "status": "Award",
+              "attempt": 2,
+              "submitted": "2026-08-29",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "3D Primitives",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "3D Painting",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Digital Sculpting",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Brushes and 3D Sculpting",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Masking",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Organic Modeling",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Shapes and Sculpting",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Lighting 3D Models",
+          "branch": "After Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Next Steps in 3D",
+          "branch": "After Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Construct a Building",
+          "branch": "After Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        }
+      ]
+    },
+    {
+      "skill": "Анимация",
+      "done": 4,
+      "total": 16,
+      "percent": 25,
+      "activities": [
+        {
+          "title": "Flipbooks",
+          "branch": "Orientation",
+          "prerequisite_for": "",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2025-04-28",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "2D Animation: The Creative Process",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Reject",
+              "attempt": 1,
+              "submitted": "2026-08-21",
+              "wl_feedback": "Перечислены 8 принципов из 12. Добавь недостающие и приведи пример к каждому."
+            },
+            {
+              "status": "Award",
+              "attempt": 2,
+              "submitted": "2026-08-28",
+              "wl_feedback": "Хорошая работа, засчитано."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "The Principles of Animation",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2026-09-17",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Timing and Spacing",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2026-10-10",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Imagination Animation",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Construct a Pixilation",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Overshoot and Settle",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Anticipation",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Stop Motion for Awareness",
+          "branch": "After Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Junk-Motion Animation",
+          "branch": "After Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Create a Strong Pose",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Exaggeration",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Appeal",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Let's Animate",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Staging Animation",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Acting in Animation",
+          "branch": "After Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        }
+      ]
+    },
+    {
+      "skill": "Моушн-дизайн",
+      "done": 4,
+      "total": 4,
+      "percent": 100,
+      "activities": [
+        {
+          "title": "Design in Motion",
+          "branch": "Orientation",
+          "prerequisite_for": "",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2025-04-28",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Transforming a Story",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Reject",
+              "attempt": 1,
+              "submitted": "2026-11-15",
+              "wl_feedback": "Текст появляется слишком быстро, его не успеть прочитать. Держи каждую надпись минимум 2 секунды."
+            },
+            {
+              "status": "Award",
+              "attempt": 2,
+              "submitted": "2026-11-22",
+              "wl_feedback": "Хорошая работа, засчитано."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Easing in Motion Graphics",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Reject",
+              "attempt": 1,
+              "submitted": "2026-11-06",
+              "wl_feedback": "Нет связи с музыкой: переходы не попадают в бит. Выровняй ключевые кадры по долям."
+            },
+            {
+              "status": "Award",
+              "attempt": 2,
+              "submitted": "2026-11-13",
+              "wl_feedback": "Хорошая работа, засчитано."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Tell a Story in Motion Graphics",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [
+            {
+              "status": "Reject",
+              "attempt": 1,
+              "submitted": "2026-11-18",
+              "wl_feedback": "Логотип искажается при анимации масштаба. Масштабируй пропорционально."
+            },
+            {
+              "status": "Award",
+              "attempt": 2,
+              "submitted": "2026-11-25",
+              "wl_feedback": "Аккуратно и вовремя, так держать."
+            }
+          ],
+          "state": "Award"
+        }
+      ]
+    },
+    {
+      "skill": "Графический дизайн",
+      "done": 1,
+      "total": 17,
+      "percent": 6,
+      "activities": [
+        {
+          "title": "Signs and Symbols",
+          "branch": "Orientation",
+          "prerequisite_for": "",
+          "attempts": [
+            {
+              "status": "Award",
+              "attempt": 1,
+              "submitted": "2025-04-28",
+              "wl_feedback": "Отлично, всё по заданию."
+            }
+          ],
+          "state": "Award"
+        },
+        {
+          "title": "Pattern Design",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Poster Design",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Vectors",
+          "branch": "Level I",
+          "prerequisite_for": "Level 1",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Construct a Font",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Designing Icons",
+          "branch": "Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Gadget Infographic",
+          "branch": "After Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Plant Poster",
+          "branch": "After Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Design Your Energy-Saving Poster",
+          "branch": "After Level I Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Visual Text",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Grids & Layouts",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Logo Design",
+          "branch": "Level II",
+          "prerequisite_for": "Level 2",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "App Interface",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "TUMO Phone",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Brand Identity",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Designing Ideas",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        },
+        {
+          "title": "Design Time",
+          "branch": "Level II Bonus",
+          "prerequisite_for": "",
+          "attempts": [],
+          "state": "New"
+        }
+      ]
+    }
+  ],
+  "attendance": [
+    {
+      "period": "Всё время",
+      "present": 14,
+      "absent": 0,
+      "late": 0,
+      "excused": 0,
+      "percent": 100
+    },
+    {
+      "period": "Декабрь",
+      "present": 6,
+      "absent": 0,
+      "late": 0,
+      "excused": 0,
+      "percent": 100
+    },
+    {
+      "period": "Ноябрь",
+      "present": 8,
+      "absent": 0,
+      "late": 0,
+      "excused": 0,
+      "percent": 100
+    }
+  ],
+  "marks": [
+    {
+      "date": "2026-11-03",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-06",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-10",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-13",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-17",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-20",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-24",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-11-27",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-01",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-04",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-08",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-11",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-15",
+      "mode": "Workshop",
+      "status": "present"
+    },
+    {
+      "date": "2026-12-18",
+      "mode": "Workshop",
+      "status": "present"
+    }
+  ],
+  "freezeRisk": false,
+  "friends": [
+    {
+      "name": "Нурсултан Каримов"
+    },
+    {
+      "name": "Арсен Мусин"
+    },
+    {
+      "name": "Батыр Сапаров"
+    },
+    {
+      "name": "Нуржан Каримов"
+    },
+    {
+      "name": "Дана Есенова"
+    }
+  ],
+  "parentLinks": []
+}
