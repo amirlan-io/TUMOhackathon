@@ -14,7 +14,6 @@ import {
   LoaderCircle,
   UserRound,
   ArrowUpRight,
-  Search,
 } from "lucide-react";
 import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -32,11 +31,11 @@ import {
   Workshops,
   Risk,
   Schedule,
-  Empty,
 } from "./learning";
 import { Button } from "./components/ui/button";
 import { Family, Share } from "./Sharing";
 import { Brand, Learning } from "./programs";
+import { Friends } from "./Friends";
 import { Floor } from "./Floor";
 
 import "@fontsource-variable/manrope/index.css";
@@ -109,39 +108,6 @@ function Login({ done }: { done: () => void }) {
         </form>
       </div>
     </div>
-  );
-}
-function Friends({ data }: { data: Student }) {
-  const [q, set] = useState("");
-  const list = data.friends.filter((f) =>
-    f.name.toLocaleLowerCase().includes(q.toLocaleLowerCase().trim()),
-  );
-  return (
-    <section className="card">
-      <label className="search">
-        <Search />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => set(e.target.value)}
-          placeholder="Найти друга"
-          aria-label="Найти друга"
-        />
-      </label>
-      <div className="friendList">
-        {list.map((f, i) => (
-          <div key={i}>
-            <span className={"avatar c" + (i % 4)}>{f.name[0]}</span>
-            <b>{f.name}</b>
-          </div>
-        ))}
-      </div>
-      {!list.length && (
-        <Empty>
-          {q ? "Никого не нашли. Проверьте имя." : "Список друзей пока пуст."}
-        </Empty>
-      )}
-    </section>
   );
 }
 function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
@@ -342,7 +308,13 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
           {page === "map" && (
             <Floor initial={query || data.nextLesson?.room || "SL"} />
           )}
-          {page === "friends" && <Friends data={data} />}
+          {page === "friends" && (
+            <Friends
+              friends={data.friends}
+              find={api.searchStudents}
+              expired={goLogin}
+            />
+          )}
           {page === "share" && (
             <Share
               links={data.parentLinks}

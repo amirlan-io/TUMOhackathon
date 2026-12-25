@@ -2,12 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {makeServer} from '../backend/server.mjs';
-import {attendanceSummary,dashboard} from '../backend/learning.mjs';
+import {attendanceSummary,dashboard,searchStudents} from '../backend/learning.mjs';
 
 const read=file=>readFileSync(new URL('../data/'+file,import.meta.url),'utf8');
 const rows=read('accounts.csv').trim().split(/\r?\n/).slice(1).map(line=>line.split(','));
 const sample=rows.find(([id])=>id==='TA-2018');
 const data=JSON.parse(read('tumo_demo_data.json'));
+test('Student search covers the supplied roster and only marks accepted friends',()=>{
+  const owner=sample[0];
+  const accepted=new Set(dashboard(owner).friends.map(f=>f.name));
+  for(const l of data.learners){
+    const name=l.first_name+' '+l.last_name;
+    const query='  '+l.last_name.toUpperCase()+'   '+l.first_name.toLowerCase()+' ';
+    const match=searchStudents(owner,query).find(s=>s.name===name);
+    if(l.learner_id===owner) assert.equal(match,undefined);
+    else assert.deepEqual(match,{name,isFriend:accepted.has(name)});
+  }
+  assert.deepEqual(searchStudents(owner,' '),[]);
+  assert.deepEqual(searchStudents(owner,'***'),[]);
+});
 test('Official account and both map locations',()=>{
   const d=dashboard(sample[0]);
   assert.deepEqual([d.profile.name,d.attendance.percentage,d.attendance.total,d.friends.length,d.freezeRisk],
@@ -84,6 +97,15 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   }
   const a=await login(sample), b=await login(rows[0]);
   await call('/api/me?learner_id=TA-2001',400,'GET',a);
+  const search='/api/students/search';
+  const query=data.learners.find(l=>l.learner_id!==sample[0]).first_name.slice(0,2);
+  await call(search,401,'POST','',{query});
+  await call(search,400,'POST',a,{query:'  '});
+  await call(search,400,'POST',a,{query:'x'.repeat(81)});
+  await call(search,400,'POST',a,{query,learner_id:rows[0][0]});
+  const matches=await (await call(search,200,'POST',a,{query})).json();
+  assert.ok(matches.students.length);
+  assert.deepEqual(matches.students,searchStudents(sample[0],query));
   const create=async()=> (await call('/api/parent-links',201,'POST',a)).json();
   const link=await create(), route='/api/parent/'+link.path.split('#')[1];
   const shared=await (await call(route)).json();

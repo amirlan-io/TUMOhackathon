@@ -7,6 +7,26 @@ const workshops = new Map(data.workshops.map(w => [w.workshop_id, w]));
 const fullName = l => l.first_name + ' ' + l.last_name;
 const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 
+function acceptedFriends(id) {
+  return data.friends.filter(f=>f.status==='accepted' && [f.learner_id,f.friend_id].includes(id))
+    .map(f=>({id:f.learner_id===id?f.friend_id:f.learner_id, since:f.since}));
+}
+
+const normalizeName = value=>value.normalize('NFC').toLowerCase().replaceAll('ё','е');
+export function searchStudents(owner, query) {
+  const terms=normalizeName(query).trim().split(/\s+/);
+  if(!terms[0]) return [];
+  const friends=new Set(acceptedFriends(owner).map(f=>f.id));
+  const results=[];
+  for(const [id,learner] of people) {
+    if(id===owner) continue;
+    const name=fullName(learner);
+    const text=normalizeName(name);
+    if(terms.every(term=>text.includes(term))) results.push({name,isFriend:friends.has(id)});
+  }
+  return results.sort((a,b)=>Number(b.isFriend)-Number(a.isFriend)||a.name.localeCompare(b.name,'ru'));
+}
+
 function location(code) {
   const r = data.rooms.find(r => r.room === code);
   if (!r) throw Error('Missing room ' + code);
@@ -70,8 +90,7 @@ export function dashboard(id) {
   const list=mine(data.subscriptions).map(s=>workshopInfo(s,activities));
   const currentWorkshop=list.find(w=>w.status==='Ongoing')??null;
   const nextWorkshop=list.find(w=>w.status==='Subscribed')??null;
-  const friends=data.friends.filter(f=>f.status==='accepted' && [f.learner_id,f.friend_id].includes(id))
-    .map(f=>({name:fullName(people.get(f.learner_id===id?f.friend_id:f.learner_id)),since:f.since}));
+  const friends=acceptedFriends(id).map(f=>({name:fullName(people.get(f.id)),since:f.since}));
   const skills=l.skills.split(';').map(s=>s.trim()).filter(Boolean);
   const schedule=upcoming(l,currentWorkshop,nextWorkshop);
   return {today,profile:{id,name:fullName(l),stage:l.stage,status:l.status,skills,coach:l.learning_coach,

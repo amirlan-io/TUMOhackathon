@@ -23,6 +23,7 @@ server: {
 | Client | Request | Success |
 |---|---|---|
 | tumo.login(username,password) | POST /api/login with JSON {username,password} | 200, HttpOnly cookie |
+| tumo.searchStudents(query) | POST /api/students/search with JSON {query} | 200 {students: [{name,isFriend}]}, student session required, 1–80 characters, excludes self |
 | tumo.me() | GET /api/me | 200 Dashboard |
 | tumo.logout() | POST /api/logout | 200, session destroyed |
 | tumo.createLink() | POST /api/parent-links | 201 {id,path,expiresAt} |

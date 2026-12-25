@@ -733,18 +733,61 @@ details p {
   max-width: 450px;
   position: relative;
 }
-.search svg {
+.search > svg {
+  pointer-events: none;
   position: absolute;
   left: 12px;
 }
 .search input {
-  padding-left: 40px;
+  padding-inline: 40px 44px;
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  color: var(--soft);
+  border-radius: 8px;
+}
+.search button:hover {
+  color: var(--deep);
+  background: var(--tint);
+}
+.studentsStatus {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 22px;
+  font-weight: 650;
+}
+.studentsStatus:empty {
+  display: none;
+}
+.students [role="alert"] {
+  margin: 16px 0;
+}
+.friendMark {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--deep);
+  font-weight: 700;
+}
+.friendMark svg.lucide {
+  width: 15px;
+  height: 15px;
 }
 .friendList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
   gap: 22px;
-  margin-top: 30px;
+  margin-top: 18px;
 }
 .loading {
   justify-content: center;

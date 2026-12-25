@@ -4,7 +4,7 @@ import {readFileSync,statSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve,sep,extname,basename} from 'node:path';
 import {promisify} from 'node:util';
-import {dashboard,parentSummary} from './learning.mjs';
+import {dashboard,parentSummary,searchStudents} from './learning.mjs';
 
 const derive=promisify(scrypt);
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -24,7 +24,7 @@ function loadAccounts(){
   }
 }
 const httpError=(status,code)=>Object.assign(Error(code),{status,code});
-async function loginBody(req){
+async function jsonBody(req){
   if(req.headers['content-type']?.split(';')[0].trim()!=='application/json') throw httpError(415,'json_required');
   const chunks=[];
   let size=0;
@@ -35,6 +35,10 @@ async function loginBody(req){
   }
   let b;
   try {b=JSON.parse(Buffer.concat(chunks).toString('utf8'));} catch {throw httpError(400,'invalid_json');}
+  return b;
+}
+async function loginBody(req){
+  const b=await jsonBody(req);
   if(typeof b?.username!=='string'||typeof b?.password!=='string'||!b.username.trim()||!b.password||
     b.username.length>128||b.password.length>256) throw httpError(400,'invalid_input');
   return b;
@@ -138,6 +142,12 @@ export function makeServer({now=Date.now}={}){
       const session=sessions.get(key);
       if(!session) throw httpError(401,'sign_in_required');
       const owner=session.id;
+      if(path==='/api/students/search' && method==='POST'){
+        const body=await jsonBody(req);
+        if(typeof body?.query!=='string'||body.query.length>80||!body.query.trim()||
+          Object.keys(body).length!==1) throw httpError(400,'invalid_input');
+        return json(200,{students:searchStudents(owner,body.query)});
+      }
       if(path==='/api/me'&&method==='GET') return json(200,dashboard(owner));
       const mine=[...links.values()].filter(l=>l.owner===owner);
       const metadata=l=>({id:l.id,expiresAt:new Date(l.until).toISOString()});

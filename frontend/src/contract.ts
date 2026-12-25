@@ -19,6 +19,7 @@ type Counts = {
   total: number;
   percentage: number | null;
 };
+export type StudentMatch = { name: string; isFriend: boolean };
 export type Activity = {
   id: string;
   title: string;

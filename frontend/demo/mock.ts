@@ -21,6 +21,25 @@ export const mock = {
     if (!sessionStorage.getItem("tumo-preview")) throw new Failure(401);
     return { ...student, parentLinks: links() } as Student;
   },
+  async searchStudents(query: string, signal: AbortSignal) {
+    await wait();
+    signal.throwIfAborted();
+    if (!sessionStorage.getItem("tumo-preview")) throw new Failure(401);
+    const { default: names } = await import("./names.json");
+    const normalize = (name: string) =>
+      name.normalize("NFC").toLowerCase().replaceAll("ё", "е");
+    const parts = normalize(query).trim().split(/\s+/);
+    if (!parts[0]) return [];
+    const friends = new Set(student.friends.map((f) => f.name));
+    return names
+      .filter((name) => parts.every((part) => normalize(name).includes(part)))
+      .map((name) => ({ name, isFriend: friends.has(name) }))
+      .sort(
+        (a, b) =>
+          Number(b.isFriend) - Number(a.isFriend) ||
+          a.name.localeCompare(b.name, "ru"),
+      );
+  },
   async create() {
     await wait();
     const id = "demo-" + crypto.randomUUID();

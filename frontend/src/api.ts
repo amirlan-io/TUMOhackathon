@@ -1,5 +1,5 @@
 import { adapt } from "./adapt";
-import type { Dashboard } from "./contract";
+import type { Dashboard, StudentMatch } from "./contract";
 import type { Student, Parent, ParentLink } from "./model";
 declare const __DEMO__: boolean;
 export const demo = __DEMO__;
@@ -8,13 +8,16 @@ async function request<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const response = await fetch("/api/" + path, {
     method,
     credentials: path.startsWith("parent/") ? "omit" : "same-origin",
     cache: "no-store",
     redirect: "error",
-    signal: AbortSignal.timeout(12000),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
+      : AbortSignal.timeout(12000),
     headers: {
       Accept: "application/json",
       ...(method !== "GET" ? { "Content-Type": "application/json" } : {}),
@@ -34,6 +37,15 @@ async function request<T>(
 const live = {
   login: (username: string, password: string) =>
     request<void>("login", "POST", { username, password }),
+  searchStudents: async (query: string, signal: AbortSignal) => {
+    const { students } = await request<{ students: StudentMatch[] }>(
+      "students/search",
+      "POST",
+      { query },
+      signal,
+    );
+    return students;
+  },
   logout: () => request<void>("logout", "POST"),
   me: async (): Promise<Student> => {
     const [dashboard, access] = await Promise.all([

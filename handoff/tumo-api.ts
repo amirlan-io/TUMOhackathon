@@ -51,6 +51,7 @@ async function request<T>(path:string,method='GET',body?:object):Promise<T>{
 export const tumo={
   login:(username:string,password:string)=>request<{ok:true}>('login','POST',{username,password}),
   logout:()=>request<{ok:true}>('logout','POST'),
+  searchStudents:(query:string)=>request<{students:{name:string;isFriend:boolean}[]}>('students/search','POST',{query}),
   me:()=>request<Dashboard>('me'),
   links:()=>request<{links:ParentLink[]}>('parent-links'),
   createLink:()=>request<ParentLink & {path:string}>('parent-links','POST'),
