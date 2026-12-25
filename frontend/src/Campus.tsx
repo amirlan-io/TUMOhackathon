@@ -28,7 +28,6 @@ import {
   type OpenMap,
 } from "./learning";
 import type { Student, Lesson } from "./model";
-import icons from "./assets/menu-icons.png";
 import desert from "./assets/labs.png";
 
 import { Calendar } from "./Calendar";
@@ -49,6 +48,86 @@ const pages = [
   ["schedule", "Моё расписание"],
   ["learning", "Мой прогресс"],
 ] as const;
+// Keep the two-tone shapes from the original TUMO menu in the label colour.
+const menuIcons = {
+  home: (
+    <>
+      <path
+        d="M20 7 10 12.5 20 18 10 23.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        opacity=".3"
+      />
+      <circle cx="20" cy="7" r="3.5" />
+      <circle cx="10" cy="12.5" r="3.5" />
+      <circle cx="20" cy="18" r="3.5" />
+      <circle cx="10" cy="23.5" r="3.5" />
+    </>
+  ),
+  wheel: Array.from({ length: 8 }, (_, i) => (
+    <rect
+      key={i}
+      x="13.25"
+      y="2"
+      width="3.5"
+      height="5.5"
+      rx="1.75"
+      transform={"rotate(" + i * 45 + " 15 15)"}
+    />
+  )),
+  exercises: (
+    <>
+      <rect x="5" y="5" width="9" height="9" rx="2" />
+      <g opacity=".3">
+        <rect x="16" y="5" width="9" height="9" rx="2" />
+        <rect x="5" y="16" width="9" height="9" rx="2" />
+        <rect x="16" y="16" width="9" height="9" rx="2" />
+      </g>
+    </>
+  ),
+  labs: (
+    <>
+      <path
+        d="M2.5 7Q2.5 6 3.5 6Q9 6.4 13.5 9V23.5Q8.5 21.5 3.5 21.5Q2.5 21.5 2.5 20.5Z"
+        opacity=".3"
+      />
+      <path d="M27.5 7Q27.5 6 26.5 6Q21 6.4 16.5 9V23.5Q21.5 21.5 26.5 21.5Q27.5 21.5 27.5 20.5Z" />
+    </>
+  ),
+  portfolio: (
+    <path
+      fillRule="evenodd"
+      d="M8 6h14a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4ZM6 21l5.5-7 5.5 7ZM23 13.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"
+    />
+  ),
+  schedule: (
+    <>
+      <circle cx="15" cy="16" r="11.25" opacity=".3" />
+      <path
+        d="M15 10v6l4.5 2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+  learning: (
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 5v20h20" />
+      <path d="M10 17l4.5-5 5 4.5 6-7.5" opacity=".3" />
+    </g>
+  ),
+} satisfies Record<(typeof pages)[number][0], ReactNode>;
+
 const tools = [
   ["map", "Карта", Map],
   ["friends", "Друзья", UsersRound],
@@ -118,7 +197,7 @@ export function Campus({
           )}
         </div>
         <div role="navigation" aria-label="Разделы" className="routeList">
-          {pages.map(([key, label], i) => (
+          {pages.map(([key, label]) => (
             <a
               href={"#" + key}
               key={key}
@@ -130,9 +209,10 @@ export function Campus({
               <svg
                 className="routeIcon"
                 aria-hidden="true"
-                viewBox={"35 " + (129 + i * 70) + " 30 30"}
+                viewBox="0 0 30 30"
+                fill="currentColor"
               >
-                <image href={icons} width={322} height={871} />
+                {menuIcons[key]}
               </svg>
               <span>{label}</span>
             </a>

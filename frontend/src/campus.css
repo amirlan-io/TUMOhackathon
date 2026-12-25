@@ -17,7 +17,6 @@
   height: 100dvh;
 }
 .rail {
-  --menu-text: #536bc0;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -25,7 +24,7 @@
   overflow: auto;
   background: var(--wash);
   padding: 0 15px 20px;
-  color: var(--type);
+  color: #536bc0;
   scrollbar-width: thin;
 }
 .railTop,
@@ -63,12 +62,8 @@
 .railTop button svg.lucide {
   stroke-width: 3;
 }
-.routeList a,
-.railTools a span,
 .railTools .avatar {
-  color: var(--menu-text);
-}
-.railTools .avatar {
+  color: inherit;
   background: #fbf3fb;
 }
 .routeList a {
@@ -97,16 +92,11 @@
   width: 30px;
   height: 30px;
   flex: none;
-  filter: hue-rotate(68deg) brightness(1.12);
-  mix-blend-mode: multiply;
 }
 .railTools {
   margin-top: auto;
   padding: 22px 14px 0;
   gap: 4px;
-}
-.railTools a {
-  color: var(--brand);
 }
 .railTools a svg.lucide,
 .phoneTop button svg.lucide {
@@ -573,7 +563,6 @@ main[data-page="schedule"] .title {
     height: 68px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--deep);
     align-content: center;
     gap: 5px;
   }
