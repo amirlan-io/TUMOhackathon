@@ -57,6 +57,13 @@ export function adapt(
   const [first, ...rest] = d.profile.name.split(" ");
   const p = d.profile;
   return {
+    ownerId: p.id,
+    portfolio: d.activities
+      .filter((a) => a.passed)
+      .map(({ skill, title }) => ({ skill, title })),
+    introductory: d.activities
+      .filter((a) => a.attempts > 0 && !p.skills.includes(a.skill))
+      .map((a) => ({ ...activity(a), skill: a.skill })),
     today: d.today,
     profile: {
       first_name: first,

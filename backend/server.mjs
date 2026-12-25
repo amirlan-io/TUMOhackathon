@@ -69,7 +69,14 @@ function staticFile(path,res){
   res.end(data);
 }
 
-export function makeServer({now=Date.now}={}){
+// HTTPS terminates at a local reverse proxy that preserves the public Host.
+// Never infer the allowed origin from forwarded headers.
+export function makeServer({now=Date.now, publicOrigin=''}={}){
+  if(publicOrigin){
+    const configured=new URL(publicOrigin);
+    if(configured.protocol!=='https:' || configured.origin!==publicOrigin)
+      throw Error('TUMO_PUBLIC_ORIGIN must be an exact HTTPS origin without a trailing slash');
+  }
   if(!accounts.size) loadAccounts();
   const sessions=new Map(),links=new Map(),limits=new Map();
   function clean(){
@@ -88,11 +95,13 @@ export function makeServer({now=Date.now}={}){
       clean();
       const method=req.method;
       const host=req.headers.host||'';
-      if(!/^(localhost|127\.0\.0\.1)(:\d{1,5})?$/.test(host)) throw httpError(403,'invalid_host');
-      const url=new URL(req.url,'http://'+host), path=url.pathname;
-      if(url.host!==host || path.includes('%') || path.startsWith('//')) throw httpError(400,'invalid_path');
+      const origin=publicOrigin || 'http://'+host;
+      const allowed=publicOrigin ? 'https://'+host===publicOrigin : /^(localhost|127\.0\.0\.1)(:\d{1,5})?$/.test(host);
+      if(!allowed) throw httpError(403,'invalid_host');
+      const url=new URL(req.url,origin), path=url.pathname;
+      if(url.origin!==origin || path.includes('%') || path.startsWith('//')) throw httpError(400,'invalid_path');
       if(method!=='GET'){
-        if(req.headers.origin && req.headers.origin!=='http://'+host) throw httpError(403,'invalid_origin');
+        if(req.headers.origin && req.headers.origin!==origin) throw httpError(403,'invalid_origin');
         if(req.headers['sec-fetch-site']==='cross-site') throw httpError(403,'invalid_origin');
         if(req.headers['content-type']?.split(';')[0].trim()!=='application/json') throw httpError(415,'json_required');
       }
@@ -105,7 +114,7 @@ export function makeServer({now=Date.now}={}){
       const cookie=req.headers.cookie?.match(/(?:^|;\s*)tumo_session=([a-f0-9]{64})(?:;|$)/)?.[1];
       const key=digest(cookie||'');
       function setCookie(value,age){
-        res.setHeader('Set-Cookie','tumo_session='+value+'; HttpOnly; SameSite=Strict; Path=/api; Max-Age='+age);
+        res.setHeader('Set-Cookie','tumo_session='+value+'; HttpOnly; SameSite=Strict; Path=/api; Max-Age='+age+(publicOrigin?'; Secure':''));
       }
       if(path==='/api/login' && method==='POST'){
         const b=await loginBody(req);
@@ -180,5 +189,6 @@ export function makeServer({now=Date.now}={}){
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const port=Number(process.env.PORT||8787);
-  makeServer().listen(port,'127.0.0.1',()=>console.log('TUMO API ready at http://127.0.0.1:'+port));
+  const publicOrigin=process.env.TUMO_PUBLIC_ORIGIN || '';
+  makeServer({publicOrigin}).listen(port,'127.0.0.1',()=>console.log('TUMO API ready at '+(publicOrigin||'http://127.0.0.1:'+port)));
 }

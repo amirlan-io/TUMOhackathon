@@ -34,6 +34,8 @@ async function request<T>(
     return undefined as T;
   return response.json();
 }
+export const activeOwner = async () =>
+  (await request<Dashboard>("me")).profile.id;
 const live = {
   login: (username: string, password: string) =>
     request<void>("login", "POST", { username, password }),

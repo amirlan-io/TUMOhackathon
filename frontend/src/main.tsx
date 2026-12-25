@@ -10,6 +10,7 @@ import {
   CalendarDays,
   Share2,
   ArrowRight,
+  KeyRound,
   LogOut,
   LoaderCircle,
   UserRound,
@@ -18,6 +19,7 @@ import {
 import { LazyMotion, domAnimation, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { api, demo, message } from "./api";
+import { announceSessionChange, useSessionGuard } from "./session";
 import { Failure } from "./failure";
 import type { Student } from "./model";
 import {
@@ -65,6 +67,7 @@ function Login({ done }: { done: () => void }) {
         String(form.get("username") || "").trim(),
         String(form.get("password") || ""),
       );
+      announceSessionChange();
       done();
     } catch (e) {
       fail(
@@ -92,14 +95,17 @@ function Login({ done }: { done: () => void }) {
               pattern=".*\S.*"
             />
           </label>
-          <input
-            type="password"
-            name="password"
-            aria-label="Пароль"
-            autoComplete={demo ? "off" : "current-password"}
-            readOnly={demo}
-            required={!demo}
-          />
+          <div className="passwordField">
+            {!demo && <KeyRound aria-hidden="true" size={18} />}
+            <input
+              type="password"
+              name="password"
+              aria-label="Пароль"
+              autoComplete={demo ? "off" : "current-password"}
+              readOnly={demo}
+              required={!demo}
+            />
+          </div>
           {error && <p role="alert">{error}</p>}
           <Button type="submit" disabled={busy}>
             {busy ? "Входим…" : "Войти"}
@@ -120,6 +126,7 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
     [query, setRoom] = useState(""),
     [exitError, setError] = useState("");
   const reduced = useReducedMotion();
+  useSessionGuard(data?.ownerId, goLogin);
   useEffect(() => {
     let active = true;
     api
@@ -179,6 +186,7 @@ function Dashboard({ route, goLogin }: { route: string; goLogin: () => void }) {
   async function logout() {
     try {
       await api.logout();
+      announceSessionChange();
       goLogin();
     } catch (e) {
       if (e instanceof Failure && e.status === 401) goLogin();

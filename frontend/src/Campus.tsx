@@ -15,6 +15,7 @@ import {
   Directions,
   Empty,
   Tasks,
+  TaskList,
   Tile,
   Workshops,
   roomName,
@@ -342,6 +343,16 @@ export function Skills({
 export function Exercises({ data }: { data: Student }) {
   const [choice, set] = useState(0);
   const d = data.directions[choice];
+  if (!d && data.introductory.length)
+    return (
+      <section className="card activityPage">
+        <h2>Задания онбординга</h2>
+        <p className="muted">
+          Здесь собраны ваши первые работы по разным направлениям.
+        </p>
+        <TaskList items={data.introductory} />
+      </section>
+    );
   if (!d) return <Empty>Упражнения появятся после выбора направления.</Empty>;
   return (
     <section className="card activityPage">
@@ -362,11 +373,7 @@ export function Exercises({ data }: { data: Student }) {
 }
 export function Portfolio({ data }: { data: Student }) {
   const complete = data.workshops.filter((w) => w.status === "Complete");
-  const awards = data.directions.flatMap((d) =>
-    d.activities
-      .filter((a) => a.state === "Award")
-      .map((a) => ({ skill: d.skill, title: a.title })),
-  );
+  const awards = data.portfolio;
   return (
     <div className="portfolio">
       <section className="card">

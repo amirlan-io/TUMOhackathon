@@ -20,6 +20,7 @@ import type {
   Student,
   Summary,
   Direction,
+  Activity,
   Lesson,
   Stats,
   Workshop,
@@ -196,14 +197,25 @@ export function Tasks({
         ))}
       </div>
       {!visible.length && <Empty>В этом разделе заданий нет.</Empty>}
-      {visible.map((a, i) => (
+      <TaskList items={visible} />
+    </>
+  );
+}
+export function TaskList({
+  items,
+}: {
+  items: (Activity & { skill?: string })[];
+}) {
+  return (
+    <>
+      {items.map((a, i) => (
         <details key={a.title + i}>
           <summary>
             <div className="grow">
               <small>
                 {a.prerequisite_for
                   ? "Обязательно для " + a.prerequisite_for
-                  : a.branch}
+                  : (a.skill ?? a.branch)}
               </small>
               <b>{a.title}</b>
             </div>

@@ -123,3 +123,45 @@ test('HTTP sessions, access boundaries, link expiry, revocation, rate limit and 
   await call('/api/me',401,'GET',b);
   for(let n=1;n<=6;n++)await call('/api/login',n>5?429:401,'POST','',{username:sample[1],password:'wrong'});
 });
+test('Configured HTTPS origin keeps links on the trusted site and cookies Secure', async t=>{
+  const publicOrigin='https://school.example';
+  assert.throws(()=>makeServer({publicOrigin:'http://school.example'}));
+  assert.throws(()=>makeServer({publicOrigin:publicOrigin+'/unexpected'}));
+  const {request}=await import('node:http');
+  const srv=makeServer({publicOrigin});
+  await new Promise(resolve=>srv.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{srv.close();srv.closeAllConnections();});
+  function send(path,method='GET',body={},cookie='',origin=publicOrigin,host='school.example') {
+    return new Promise((resolve,reject)=>{
+      const req=request({hostname:'127.0.0.1',port:srv.address().port,path,method,
+        headers:{host,origin,cookie,'Content-Type':'application/json'}},res=>{
+        let raw='';
+        res.on('data',chunk=>{raw+=chunk;});
+        res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(raw),headers:res.headers}));
+      });
+      req.on('error',reject);
+      req.end(method==='GET'?undefined:JSON.stringify(body));
+    });
+  }
+  assert.equal((await send('/api/health','GET',{},'',publicOrigin,'localhost')).status,403);
+  assert.equal((await send('/api/login','POST',{},'','http://school.example')).status,403);
+  const [,username,password]=sample;
+  const login=await send('/api/login','POST',{username,password});
+  assert.equal(login.status,200);
+  const header=login.headers['set-cookie'][0];
+  assert.match(header,/; Secure/);
+  assert.match(header,/HttpOnly; SameSite=Strict/);
+  const cookie=header.split(';')[0];
+  const link=await send('/api/parent-links','POST',{},cookie);
+  assert.equal(link.status,201);
+  const url=new URL(link.body.path,publicOrigin);
+  assert.equal(url.origin,publicOrigin);
+  assert.equal(url.pathname,'/parent');
+  const route='/api/parent/'+url.hash.slice(1);
+  const parent=await send(route);
+  assert.equal(parent.status,200);
+  assert.equal(parent.body.name,dashboard(sample[0]).profile.name);
+  assert.equal((await send('/api/me')).status,401);
+  assert.equal((await send('/api/parent-links/'+link.body.id,'DELETE',{},cookie)).status,200);
+  assert.equal((await send(route)).status,404);
+});

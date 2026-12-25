@@ -19,7 +19,17 @@ export const mock = {
   async me() {
     await wait();
     if (!sessionStorage.getItem("tumo-preview")) throw new Failure(401);
-    return { ...student, parentLinks: links() } as Student;
+    return {
+      ...student,
+      ownerId: "preview",
+      introductory: [],
+      portfolio: student.directions.flatMap((d) =>
+        d.activities
+          .filter((a) => a.state === "Award")
+          .map((a) => ({ skill: d.skill, title: a.title })),
+      ),
+      parentLinks: links(),
+    } as Student;
   },
   async searchStudents(query: string, signal: AbortSignal) {
     await wait();

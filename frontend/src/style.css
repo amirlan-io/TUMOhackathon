@@ -1429,3 +1429,29 @@ p[role="alert"] {
     padding-top: 30px;
   }
 }
+
+.passwordField {
+  position: relative;
+}
+.passwordField > svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--soft);
+  pointer-events: none;
+}
+.passwordField > svg + input {
+  padding-left: 44px;
+}
+html[data-verifying] #root,
+html[data-verifying] dialog {
+  visibility: hidden;
+}
+html[data-verifying] body::before {
+  content: "Проверяем вход…";
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  color: var(--soft);
+}
