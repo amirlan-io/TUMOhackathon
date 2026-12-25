@@ -13,7 +13,7 @@ export function Brand({ interactive = false }: { interactive?: boolean }) {
       <div className="orbit">
         <img src={mainLogo} alt="TUMO Astana" />
         {programs.map((item, i) => {
-          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          const a = (i * 2 * Math.PI) / programs.length - Math.PI / 2;
           return (
             <button
               key={item.name}

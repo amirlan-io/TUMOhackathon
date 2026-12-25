@@ -1,0 +1,336 @@
+.canvas main[data-page="profile"] {
+  max-width: 1340px;
+}
+.canvas main[data-page="profile"] .title {
+  display: flex;
+}
+.exitProfile {
+  color: var(--grey);
+  flex: none;
+}
+.accountPage {
+  --account-blue: #536bc0;
+  display: grid;
+  gap: 22px;
+  overflow-wrap: anywhere;
+}
+.accountPage > .warning {
+  margin: 0;
+}
+.accountIdentity {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.08fr;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(112deg, #f9edf9, #f0f4ff);
+  border: 1px solid #e8e3f3;
+}
+.accountName,
+.accountStage,
+.accountCoach,
+.accountPair,
+.accountLinks > a,
+.accountStats span,
+.accountStats small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.accountName {
+  gap: 18px;
+}
+.accountName h2 {
+  font-size: clamp(20px, 2.2cqw, 27px);
+}
+.accountInitials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: white;
+  background: var(--account-blue);
+  font-weight: 800;
+  font-size: 26px;
+  box-shadow: 0 0 0 4px white;
+}
+.accountStage {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--grey);
+  font-weight: 600;
+}
+.accountStage .Active {
+  background: #e3f4dc;
+  color: #30631d;
+}
+.accountStage .Freeze {
+  background: #ffebce;
+  color: #874200;
+}
+.accountCoach,
+.accountPair {
+  min-height: 48px;
+}
+.accountCoach > svg,
+.accountPair > svg,
+.accountGlyph {
+  color: var(--account-blue);
+}
+.accountIdentity small,
+.accountLinks small {
+  color: var(--grey);
+  margin-bottom: 4px;
+}
+.accountPair > svg:last-child,
+.accountLinks > a > svg {
+  margin-left: auto;
+}
+.accountPair:hover b,
+.accountLinks > a:hover b {
+  color: var(--account-blue);
+}
+.accountGrid {
+  display: grid;
+  grid-template-columns: 1.35fr minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.accountStudy,
+.accountStats {
+  display: grid;
+  gap: 18px;
+}
+.accountStats {
+  grid-template-columns: 1fr 1fr;
+}
+.accountStats > :is(button, a) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  border-radius: 18px;
+}
+.accountStats > :is(button, a):hover {
+  border-color: var(--account-blue);
+  background: #fafbff;
+}
+.accountStats span {
+  justify-content: space-between;
+  font-weight: 750;
+}
+.accountStats span svg {
+  color: var(--soft);
+}
+.accountStats strong {
+  font-size: 30px;
+  color: var(--account-blue);
+  letter-spacing: -0.04em;
+}
+.accountStats > a strong {
+  color: var(--deep);
+}
+.accountStats small {
+  gap: 5px;
+}
+.accountStats small svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.accountStats .accountSafe {
+  color: #406919;
+}
+.accountLinks h2 {
+  margin-bottom: 8px;
+}
+.accountLinks > a {
+  border-bottom: 1px solid var(--line);
+  padding-block: 17px;
+}
+.accountLinks > a > svg {
+  color: var(--soft);
+}
+.accountLinks small {
+  margin: 3px 0 0;
+}
+.accountGlyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #eef2ff;
+}
+.accountSession {
+  margin-top: 20px;
+}
+.accountSession > .btn {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.accountSession > p,
+.accountIntro p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--grey);
+}
+.accountIntro p {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.accountIntro .textLink {
+  min-height: 44px;
+  width: fit-content;
+}
+@media (min-width: 1101px) and (max-height: 800px) {
+  .desktopRail .railTop {
+    height: 84px;
+  }
+  .desktopRail .routeList a {
+    min-height: clamp(52px, 8dvh, 64px);
+    font-size: 18px;
+  }
+}
+@container (max-width: 960px) {
+  .accountIdentity {
+    padding: 22px;
+    gap: 16px;
+  }
+  .accountInitials {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+  .accountGrid {
+    gap: 16px;
+  }
+  .accountStats {
+    gap: 12px;
+  }
+  .accountStats > :is(button, a) {
+    padding: 16px;
+  }
+  .accountGrid .card {
+    padding: 20px;
+  }
+}
+@container (max-width: 800px) {
+  .accountGrid {
+    grid-template-columns: 100%;
+  }
+  .accountIdentity {
+    grid-template-columns: 1fr 1fr;
+  }
+  .accountName {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 640px) {
+  .canvas main[data-page="profile"] .title h1 {
+    font-size: clamp(20px, 6vw, 26px);
+  }
+  .exitProfile {
+    padding: 9px 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .exitProfile svg.lucide {
+    width: 16px;
+  }
+  .accountPage,
+  .accountStudy,
+  .accountGrid {
+    gap: 12px;
+  }
+  .accountIdentity {
+    grid-template-columns: 100%;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .accountName {
+    gap: 14px;
+    border-bottom: 1px solid #dfdeed;
+    padding-bottom: 16px;
+    margin-bottom: 4px;
+  }
+  .accountInitials {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+  .accountName h2 {
+    font-size: 19px;
+  }
+  .accountStage {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .accountStage .pill {
+    padding: 3px 7px;
+  }
+  .accountIdentity small {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .accountCoach,
+  .accountPair {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .accountStats {
+    gap: 10px;
+  }
+  .accountStats > :is(button, a) {
+    border-radius: 16px;
+    padding: 12px;
+    gap: 4px;
+  }
+  .accountStats span {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .accountStats strong {
+    font-size: 25px;
+  }
+  .accountStats small {
+    font-size: 12px;
+  }
+  .accountStats span svg.lucide {
+    width: 16px;
+  }
+  .accountGrid .card {
+    padding: 16px;
+  }
+  .accountGrid .card h2 {
+    font-size: 18px;
+  }
+  .accountLinks > a {
+    padding-block: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .accountStats span svg.lucide,
+  .accountStats small svg.lucide {
+    display: none;
+  }
+  .accountStats > :is(button, a) {
+    padding: 11px 9px;
+  }
+  .accountStats span {
+    font-size: 12px;
+  }
+  .accountStats small {
+    font-size: 11px;
+  }
+}

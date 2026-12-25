@@ -47,9 +47,17 @@ const pages = [
   ["portfolio", "Портфолио"],
   ["schedule", "Моё расписание"],
   ["learning", "Мой прогресс"],
+  ["profile", "Личный кабинет"],
 ] as const;
 // Keep the two-tone shapes from the original TUMO menu in the label colour.
 const menuIcons = {
+  profile: (
+    <>
+      <circle cx="15" cy="15" r="12" opacity=".16" />
+      <circle cx="15" cy="11" r="4.25" />
+      <path d="M7 22a8 6 0 0 1 16 0A10.7 10.7 0 0 1 7 22Z" />
+    </>
+  ),
   home: (
     <>
       <path
@@ -139,12 +147,10 @@ export const pageNames: Record<string, string> = Object.fromEntries(
 export function Campus({
   page,
   profile,
-  open,
   children,
 }: {
   page: string;
   profile: Student["profile"];
-  open: () => void;
   children: ReactNode;
 }) {
   const [mini, collapse] = useState(false);
@@ -163,10 +169,11 @@ export function Campus({
     <button
       type="button"
       aria-label={`Мой профиль · ${initials}`}
-      title="Мой профиль"
+      title="Личный кабинет"
       onClick={() => {
         close();
-        open();
+        if (page === "profile") window.scrollTo(0, 0);
+        else location.hash = "profile";
       }}
     >
       <span className="avatar">{initials}</span>

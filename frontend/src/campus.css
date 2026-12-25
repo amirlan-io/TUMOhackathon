@@ -704,20 +704,7 @@ main[data-page="schedule"] .title {
   }
 }
 
-.profileActions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
 @media (max-width: 640px) {
-  .profileActions {
-    display: grid;
-    grid-template-columns: 100%;
-  }
-  .profileActions > :is(button, a) {
-    width: 100%;
-    justify-content: center;
-  }
   .usualPair summary::after {
     content: "+";
     margin-left: auto;

@@ -13,7 +13,6 @@ import {
   TriangleAlert,
   CheckCircle2,
   GraduationCap,
-  Monitor,
 } from "lucide-react";
 import { PieChart, Pie, Cell } from "recharts";
 import type {
@@ -84,15 +83,6 @@ export function Tile({ skill, index = 0 }: { skill: string; index?: number }) {
     return (
       <span className="tile">
         <ProgramIcon program={item} />
-      </span>
-    );
-  if (skill === "Веб-разработка")
-    return (
-      <span
-        className="tile webTrack"
-        style={{ backgroundColor: trackColor(skill) }}
-      >
-        <Monitor />
       </span>
     );
   const Icon = GraduationCap;

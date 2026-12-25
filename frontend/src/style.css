@@ -437,9 +437,6 @@ summary:hover b {
   color: #435699;
   background: #e8ebf9;
 }
-.tile.webTrack {
-  color: white;
-}
 .track {
   margin-top: 10px;
   height: 6px;
@@ -1410,13 +1407,17 @@ p[role="alert"] {
 
 @media (max-width: 800px) {
   .orbit {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    width: min(86%, 340px);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px clamp(6px, 10vw - 26px, 12px);
+    width: min(94%, 344px);
   }
   .orbit img {
-    grid-column: 1/-1;
-    width: min(80%, 260px);
+    width: 100%;
+    height: 74px;
+    object-fit: contain;
+    padding-inline: 12%;
   }
   .orbit button {
     display: block;

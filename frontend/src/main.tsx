@@ -9,7 +9,6 @@ import {
 import { createRoot } from "react-dom/client";
 import {
   CalendarDays,
-  Share2,
   ArrowRight,
   KeyRound,
   LogOut,
@@ -59,7 +58,7 @@ import {
   Timetable,
 } from "./Campus";
 import "./campus.css";
-import { Install } from "./Install";
+import { Profile } from "./Profile";
 import { Journey } from "./Journey";
 function Login({ done }: { done: () => void }) {
   const [busy, setBusy] = useState(false),
@@ -273,47 +272,10 @@ function Dashboard({
       else setError(message(e));
     }
   }
-  const profile = (
-    <>
-      <div className="row">
-        <h3>
-          {p.first_name} {p.last_name}
-        </h3>
-        <span className={"pill " + p.status}>{p.status}</span>
-      </div>
-      <dl>
-        {[
-          ["Этап", p.stage],
-          ["Коуч", p.learning_coach],
-          ["Моя пара", p.pair_days + " · " + p.pair_time],
-        ].map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <Risk data={data} review={() => journal("freeze")} />
-      <div className="profileActions">
-        <Button asChild variant="outline">
-          <a href="#share" onClick={() => open("")}>
-            <Share2 />
-            Родителям
-          </a>
-        </Button>
-        {!demo && <Install />}
-        <Button variant="ghost" onClick={logout}>
-          <LogOut />
-          Выйти
-        </Button>
-      </div>
-      {exitError && <p role="alert">{exitError}</p>}
-    </>
-  );
   const directions = <Directions items={data.directions} select={select} />;
   const courses = <Workshops data={data} map={map} select={select} />;
   return (
-    <Campus page={page} profile={p} open={() => open("profile")}>
+    <Campus page={page} profile={p}>
       <LazyMotion features={domAnimation}>
         <m.main
           key={page}
@@ -340,6 +302,16 @@ function Dashboard({
                 pageNames[page]
               )}
             </h1>
+            {page === "profile" && (
+              <Button
+                className="exitProfile"
+                variant="outline"
+                onClick={logout}
+              >
+                <LogOut />
+                Выйти
+              </Button>
+            )}
             {page === "home" && (
               <span>
                 <CalendarDays />
@@ -347,6 +319,14 @@ function Dashboard({
               </span>
             )}
           </div>
+          {page === "profile" && (
+            <Profile
+              data={data}
+              journal={journal}
+              select={select}
+              exitError={exitError}
+            />
+          )}
           {data.freezeRisk && page === "home" && (
             <Risk data={data} review={() => journal("freeze")} />
           )}
@@ -369,13 +349,13 @@ function Dashboard({
                   <b>{p.learning_coach}</b>
                 </div>
                 <span className={"pill " + p.status}>{p.status}</span>
-                <button
+                <a
                   className="circle"
                   aria-label="Подробнее о профиле"
-                  onClick={() => open("profile")}
+                  href="#profile"
                 >
                   <ArrowUpRight />
-                </button>
+                </a>
               </section>
               <div className="card">
                 {!data.freezeRisk ? (
@@ -429,9 +409,7 @@ function Dashboard({
           title={
             modal === "tasks"
               ? data.directions[index].skill
-              : modal === "journal"
-                ? "Журнал посещений"
-                : "Мой профиль"
+              : "Журнал посещений"
           }
         >
           {modal === "tasks" ? (
@@ -440,10 +418,8 @@ function Dashboard({
               level={level}
               priority={highlight}
             />
-          ) : modal === "journal" ? (
-            <Journal data={data} initial={journalPeriod} />
           ) : (
-            profile
+            <Journal data={data} initial={journalPeriod} />
           )}
         </Dialog>
       )}
